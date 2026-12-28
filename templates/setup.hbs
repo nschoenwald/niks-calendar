@@ -1,0 +1,37 @@
+<section class="ncal-form">
+  <p class="hint">{{localize "NCAL.Setup.Intro"}}</p>
+  <div class="form-group">
+    <label>{{localize "NCAL.Setup.Calendar"}}</label>
+    <div class="form-fields">
+      <select name="calendar">{{selectOptions calendars selected=calendar}}</select>
+      {{#if isOwn}}<button type="button" class="icon fa-solid fa-trash" data-action="deleteCalendar" data-tooltip="NCAL.Setup.Delete" aria-label="{{localize "NCAL.Setup.Delete"}}"></button>{{/if}}
+    </div>
+    <p class="hint">{{localize "NCAL.Setup.CalendarHint"}}</p>
+  </div>
+  <div class="ncal-file-buttons">
+    <button type="button" data-action="importCalendar"><i class="fa-solid fa-file-import" inert></i> {{localize "NCAL.Setup.Import"}}</button>
+    <button type="button" data-action="exportCalendar"><i class="fa-solid fa-file-export" inert></i> {{localize "NCAL.Setup.Export"}}</button>
+  </div>
+  <fieldset>
+    <legend>{{localize "NCAL.Setup.Date"}}</legend>
+    <div class="form-group">
+      <label>{{localize "NCAL.Event.Start"}}</label>
+      <div class="form-fields">{{> "modules/niks-calendar/templates/date-fields.hbs"}}</div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "NCAL.Event.Time"}}</label>
+      <div class="form-fields ncal-time-fields">
+        <input type="number" name="time.hour" value="{{time.hour}}" min="0" max="{{maxHour}}" step="1" required aria-label="{{localize "NCAL.SetDate.Hour"}}">
+        <span>:</span>
+        <input type="number" name="time.minute" value="{{time.minute}}" min="0" max="{{maxMinute}}" step="1" required aria-label="{{localize "NCAL.SetDate.Minute"}}">
+      </div>
+    </div>
+    <p class="ncal-preview"></p>
+    <p class="hint">{{localize "NCAL.Setup.DateHint"}}</p>
+  </fieldset>
+  <div class="form-group">
+    <label>{{localize "NCAL.Setup.Climate"}}</label>
+    <div class="form-fields"><select name="climate">{{selectOptions climates selected=climate localize=true}}</select></div>
+    <p class="hint">{{localize "NCAL.Setup.ClimateHint"}}</p>
+  </div>
+</section>

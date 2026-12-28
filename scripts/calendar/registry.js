@@ -1,0 +1,239 @@
+import { MODULE_ID, SETTINGS, SYSTEM_CALENDAR, getSetting, setSetting } from "../constants.js";
+import { NiksCalendarMixin } from "./mixin.js";
+import extras from "./data/extras.js";
+import athas from "./data/athas.js";
+import barovia from "./data/barovia.js";
+import cerilia from "./data/cerilia.js";
+import golarion from "./data/golarion.js";
+import golarionImperial from "./data/golarion-imperial.js";
+import gregorian from "./data/gregorian.js";
+import greyhawkClassic from "./data/greyhawk-classic.js";
+import krynn from "./data/krynn.js";
+import mystara from "./data/mystara.js";
+import pactStandard from "./data/pact-standard.js";
+import simple from "./data/simple.js";
+
+/** Calendars that ship with the module, by id. */
+export const SHIPPED = {
+  gregorian,
+  simple,
+  golarion,
+  "golarion-imperial": golarionImperial,
+  "pact-standard": pactStandard,
+  "greyhawk-classic": greyhawkClassic,
+  barovia,
+  krynn,
+  athas,
+  mystara,
+  cerilia
+};
+
+const FILE_TYPE = "niks-calendar";
+
+/** Calendars other modules registered through the API. */
+const registered = new Map();
+
+/** What the game system configured, before this module changed anything. */
+const original = {};
+
+/** Finished classes per base class, so that dnd5e's Harptos calendar keeps its own formatters. */
+const classes = new Map();
+
+function getClass(Base) {
+  if ( !classes.has(Base) ) classes.set(Base, NiksCalendarMixin(Base));
+  return classes.get(Base);
+}
+
+/** Remember the system's calendar. Runs in `init`, after the system's own `init`. */
+export function captureSystemCalendar() {
+  Object.assign(original, {
+    config: CONFIG.time.worldCalendarConfig,
+    class: CONFIG.time.worldCalendarClass,
+    // dnd5e sets its general calendar class here. The class for the world can be one for a single calendar.
+    baseClass: CONFIG.time.earthCalendarClass
+  });
+}
+
+/** dnd5e's calendars, except its Gregorian one, which this module has with real weekdays. */
+function getSystemCalendars() {
+  const list = CONFIG.DND5E?.calendar?.calendars ?? [];
+  return list.filter(c => c.config && !(c.value in SHIPPED));
+}
+
+/* -------------------------------------------- */
+
+/**
+ * Clean and check a calendar. Foundry's class crashes on some incomplete ones instead of reporting them.
+ * @param {object} source
+ * @param {typeof foundry.data.CalendarData} [Base]
+ * @returns {CalendarData}
+ * @throws {Error} With a message for the user
+ */
+export function createCalendar(source, Base = original.baseClass ?? CONFIG.time.worldCalendarClass) {
+  const config = foundry.utils.deepClone(source);
+  config.seasons ??= { values: [] };
+  if ( !config.months?.values?.length ) throw new Error(_loc("NCAL.Errors.NoMonths"));
+  if ( !config.days?.values?.length ) throw new Error(_loc("NCAL.Errors.NoWeekdays"));
+  const count = config.months.values.length;
+  const total = config.months.values.reduce((sum, m) => sum + Number(m.days), 0);
+  if ( total !== config.days.daysPerYear ) {
+    throw new Error(_loc("NCAL.Errors.YearLength", { total, expected: config.days.daysPerYear }));
+  }
+  if ( config.months.values.some(m => !Number.isInteger(Number(m.days)) || (m.days < 1)) ) {
+    throw new Error(_loc("NCAL.Errors.MonthLength"));
+  }
+  const positions = [
+    ...(config.festivalMonths ?? []), ...(config.festivals ?? []).map(f => f.month),
+    ...(config.moons ?? []).map(m => m.full?.month)
+  ];
+  if ( positions.some(month => !(month >= 1) || (month > count)) ) throw new Error(_loc("NCAL.Errors.MonthPosition"));
+  return new (getClass(Base))(config, { strict: true });
+}
+
+/**
+ * Look up a calendar.
+ * @param {string} id
+ * @returns {{config: object, Base: Function}|null}
+ */
+function findCalendar(id) {
+  const Base = original.baseClass;
+  if ( id === SYSTEM_CALENDAR ) {
+    // On dnd5e the setting tells which one it is, elsewhere it is Foundry's own Gregorian calendar.
+    const isCore = original.config === foundry.data.SIMPLIFIED_GREGORIAN_CALENDAR_CONFIG;
+    const systemId = CONFIG.DND5E?.calendar?.calendars?.find(c => c.config === original.config)?.value;
+    return { config: { ...extras[isCore ? "gregorian" : systemId], ...original.config }, Base: original.class };
+  }
+  const custom = getSetting(SETTINGS.customCalendars)[id];
+  if ( custom ) return { config: custom, Base };
+  if ( registered.has(id) ) return { config: registered.get(id), Base };
+  if ( id in SHIPPED ) return { config: SHIPPED[id], Base };
+  const system = getSystemCalendars().find(c => c.value === id);
+  return system ? { config: { ...extras[id], ...system.config }, Base: system.class ?? Base } : null;
+}
+
+/**
+ * Get a calendar as a finished object, with the world's daylight setting applied.
+ * @param {string} [id]  By default the calendar chosen in the settings
+ * @returns {CalendarData}
+ */
+export function getCalendar(id = getSetting(SETTINGS.calendar)) {
+  const found = findCalendar(id);
+  if ( !found ) throw new Error(_loc("NCAL.Errors.UnknownCalendar", { id }));
+  const config = { ...found.config };
+  if ( getSetting(SETTINGS.daylight) === "fixed" ) {
+    const half = (config.days?.hoursPerDay ?? 24) / 2;
+    config.daylight = { shortest: half, longest: half, winterSolstice: null };
+  }
+  return createCalendar(config, found.Base);
+}
+
+/** Tell GMs why the chosen calendar isn't used. During init there are no translations yet, so this tries again. */
+function reportFallback() {
+  if ( !game.user.isGM ) return;
+  try {
+    getCalendar();
+  } catch (error) {
+    ui.notifications.error("NCAL.Errors.Fallback", { format: { error: error.message } });
+  }
+}
+
+/** Use the chosen calendar for the world. Falls back to the system's calendar if there is something wrong with it. */
+export function applyCalendar() {
+  let calendar;
+  try {
+    calendar = getCalendar();
+  } catch (error) {
+    console.error(`${MODULE_ID} | The chosen calendar can't be used.`, error);
+    if ( game.ready ) reportFallback();
+    else Hooks.once("ready", reportFallback);
+    calendar = getCalendar(SYSTEM_CALENDAR);
+  }
+  CONFIG.time.worldCalendarClass = calendar.constructor;
+  CONFIG.time.worldCalendarConfig = calendar.toObject();
+  // During init there is no game.time yet. Foundry creates it with this configuration right after.
+  game.time?.initializeCalendar();
+}
+
+/**
+ * All calendars to choose from.
+ * @returns {{id: string, label: string, group: string}[]}
+ */
+export function listCalendars() {
+  const entry = (id, label, group) => ({ id, label: _loc(label), group });
+  const custom = Object.entries(getSetting(SETTINGS.customCalendars));
+  const byLabel = (a, b) => a.label.localeCompare(b.label, game.i18n.lang);
+  const [general, settings] = [[], []];
+  for ( const [id, { name }] of Object.entries(SHIPPED) ) {
+    if ( ["gregorian", "simple"].includes(id) ) general.push(entry(id, name, "NCAL.Setup.GroupGeneral"));
+    else settings.push(entry(id, name, "NCAL.Setup.GroupSettings"));
+  }
+  for ( const { value, label } of getSystemCalendars() ) settings.push(entry(value, label, "NCAL.Setup.GroupSettings"));
+  return [
+    entry(SYSTEM_CALENDAR, "NCAL.Setup.FromSystem", "NCAL.Setup.GroupGeneral"),
+    ...general,
+    ...settings.sort(byLabel),
+    ...[...registered].map(([id, { name }]) => entry(id, name, "NCAL.Setup.GroupModules")).sort(byLabel),
+    ...custom.map(([id, { name }]) => entry(id, name, "NCAL.Setup.GroupOwn")).sort(byLabel)
+  ];
+}
+
+/* -------------------------------------------- */
+/*  Own Calendars                               */
+/* -------------------------------------------- */
+
+/**
+ * Add a calendar from another module. Call it in `init` or `setup`.
+ * @param {string} id
+ * @param {object} config
+ */
+export function registerCalendar(id, config) {
+  if ( !id || (id === SYSTEM_CALENDAR) ) throw new Error("A calendar needs an id of its own.");
+  createCalendar(config);
+  registered.set(id, foundry.utils.deepClone(config));
+  if ( getSetting(SETTINGS.calendar) === id ) applyCalendar();
+}
+
+/** Text of a JSON file with a calendar. */
+export function exportCalendar(id = getSetting(SETTINGS.calendar)) {
+  const { config, Base } = findCalendar(id);
+  const calendar = createCalendar(config, Base).toObject();
+  // Names from language files wouldn't be readable or editable in the file.
+  const readable = value => {
+    if ( Array.isArray(value) ) return value.map(readable);
+    if ( foundry.utils.getType(value) !== "Object" ) return value;
+    return Object.fromEntries(Object.entries(value).map(([key, v]) => [
+      key, ["name", "abbreviation"].includes(key) && v ? _loc(v) : readable(v)
+    ]));
+  };
+  return JSON.stringify({ type: FILE_TYPE, version: 1, calendar: readable(calendar) }, null, 2);
+}
+
+/**
+ * Store a calendar from a JSON file in the world.
+ * @param {string} text
+ * @returns {Promise<string>}  The id of the calendar
+ */
+export async function importCalendar(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error(_loc("NCAL.Errors.NoJSON"));
+  }
+  const source = data?.type === FILE_TYPE ? data.calendar : data;
+  if ( !source?.name || !source.months || !source.days ) throw new Error(_loc("NCAL.Errors.NoCalendar"));
+  const calendar = createCalendar(source).toObject();
+  const custom = foundry.utils.deepClone(getSetting(SETTINGS.customCalendars));
+  // A file with the name of an own calendar replaces it.
+  const id = Object.keys(custom).find(key => custom[key].name === calendar.name)
+    ?? `own-${foundry.utils.randomID(8)}`;
+  custom[id] = calendar;
+  await setSetting(SETTINGS.customCalendars, custom);
+  return id;
+}
+
+export async function deleteCalendar(id) {
+  const custom = foundry.utils.deepClone(getSetting(SETTINGS.customCalendars));
+  delete custom[id];
+  await setSetting(SETTINGS.customCalendars, custom);
+}

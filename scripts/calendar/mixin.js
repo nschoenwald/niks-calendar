@@ -1,0 +1,154 @@
+import { clamp, mod } from "../utils.js";
+import { isOutsideWeek, solarDay } from "./dates.js";
+
+/**
+ * Adds to a calendar class what Foundry and dnd5e don't have: moons, sunrise and sunset by season, festival months,
+ * weeks that start again every month, and leap years before the calendar's year zero.
+ *
+ * All positions (month, day) in the added data count from 1, like the season data of Foundry.
+ * @param {typeof foundry.data.CalendarData} Base
+ */
+export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
+
+  static defineSchema() {
+    const fields = foundry.data.fields;
+    const position = () => new fields.NumberField({ required: true, nullable: false, integer: true, min: 1 });
+    const schema = super.defineSchema();
+    return {
+      ...schema,
+      /** Shown after the year, for example "DR". */
+      era: new fields.StringField(),
+      moons: new fields.ArrayField(new fields.SchemaField({
+        name: new fields.StringField({ required: true, blank: false }),
+        cycle: new fields.NumberField({ required: true, nullable: false, min: 2 }),
+        /** The date of a full moon. The year is the visible one. */
+        full: new fields.SchemaField({
+          year: new fields.NumberField({ required: true, nullable: false, integer: true }),
+          month: position(),
+          day: position()
+        }),
+        color: new fields.ColorField({ required: true, nullable: false, initial: "#e8e8e8" })
+      })),
+      /** Hours of daylight. Empty values mean a third and two thirds of the day. */
+      daylight: new fields.SchemaField({
+        shortest: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 }),
+        longest: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 }),
+        winterSolstice: new fields.NumberField({ required: true, nullable: true, initial: null, integer: true, min: 1 })
+      }),
+      /** Positions of entries in the month list that are festivals, not months. */
+      festivalMonths: new fields.ArrayField(position()),
+      /** Single days of a month with their own name (dnd5e's Harptos calendar has these already). */
+      festivals: schema.festivals ?? new fields.ArrayField(new fields.SchemaField({
+        name: new fields.StringField({ required: true, blank: false }),
+        month: position(),
+        day: position()
+      })),
+      /** Whether the week runs on, or starts again with every month. */
+      week: new fields.StringField({ required: true, choices: ["continuous", "month"], initial: "continuous" }),
+      /** Weekdays are only counted ("Day 1") and add nothing to a date. */
+      numberedWeekdays: new fields.BooleanField(),
+      /** core: Foundry's rule. always: the interval also applies before year zero. gregorian: with the 100/400 rule. */
+      leapRule: new fields.StringField({ required: true, choices: ["core", "always", "gregorian"], initial: "core" })
+    };
+  }
+
+  /* -------------------------------------------- */
+  /*  Date Arithmetic                             */
+  /* -------------------------------------------- */
+
+  /** Number of leap years before a visible year, by the Gregorian rule. */
+  static #countGregorian(year) {
+    return Math.ceil(year / 4) - Math.ceil(year / 100) + Math.ceil(year / 400);
+  }
+
+  /** @override */
+  isLeapYear(year) {
+    if ( !this.years.leapYear || (this.leapRule === "core") ) return super.isLeapYear(year);
+    if ( this.leapRule === "gregorian" ) {
+      year += this.years.yearZero;
+      return !(year % 4) && (!!(year % 100) || !(year % 400));
+    }
+    const { leapStart, leapInterval } = this.years.leapYear;
+    return mod(year - leapStart, leapInterval) === 0;
+  }
+
+  /** @override */
+  countLeapYears(year) {
+    if ( !this.years.leapYear || (this.leapRule === "core") ) return super.countLeapYears(year);
+    if ( this.leapRule === "gregorian" ) {
+      const { yearZero } = this.years;
+      return NiksCalendar.#countGregorian(year + yearZero) - NiksCalendar.#countGregorian(yearZero);
+    }
+    const { leapStart, leapInterval } = this.years.leapYear;
+    return Math.ceil((year - leapStart) / leapInterval) - Math.ceil(-leapStart / leapInterval);
+  }
+
+  /** @override */
+  _decomposeTimeYears(time) {
+    if ( !this.years.leapYear || (this.leapRule === "core") ) return super._decomposeTimeYears(time);
+    const { secondsPerMinute, minutesPerHour, hoursPerDay, daysPerYear, daysPerLeapYear } = this.days;
+    const secondsPerDay = secondsPerMinute * minutesPerHour * hoursPerDay;
+    const start = year => ((year * daysPerYear) + (this.countLeapYears(year) * (daysPerLeapYear - daysPerYear)))
+      * secondsPerDay;
+    let year = Math.floor(time / (daysPerYear * secondsPerDay));
+    // The guess ignores leap days. Correct it by whole years first, then step by step.
+    year -= Math.trunc((start(year) - time) / (daysPerLeapYear * secondsPerDay));
+    while ( start(year) > time ) year--;
+    while ( start(year + 1) <= time ) year++;
+    return { year, second: time - start(year), leapYear: this.isLeapYear(year) };
+  }
+
+  /** @override */
+  timeToComponents(time = 0) {
+    const components = super.timeToComponents(time);
+    const length = this.days.values.length;
+    // Foundry returns a negative weekday for times before zero.
+    components.dayOfWeek = mod(components.dayOfWeek, length);
+    if ( this.week === "month" ) {
+      components.dayOfWeek = isOutsideWeek(this, components) ? 0 : components.dayOfMonth % length;
+    }
+    components.season = this.#findSeason(components);
+    return components;
+  }
+
+  /**
+   * Foundry's own search finds a season that spans the new year on every day of the year (`Number#between` swaps its
+   * limits), so the result depends on the order of the list.
+   */
+  #findSeason({ day, month }) {
+    const within = (value, start, end) => start <= end ? (value >= start) && (value <= end) : (value >= start) || (value <= end);
+    const { ordinal } = this.months.values[month];
+    const index = this.seasons.values.findIndex(({ dayStart, dayEnd, monthStart, monthEnd }) => {
+      if ( Number.isInteger(dayStart) && Number.isInteger(dayEnd) ) return within(day + 1, dayStart, dayEnd);
+      return Number.isInteger(monthStart) && Number.isInteger(monthEnd) && within(ordinal, monthStart, monthEnd);
+    });
+    return index < 0 ? undefined : index;
+  }
+
+  /* -------------------------------------------- */
+  /*  Daylight                                    */
+  /* -------------------------------------------- */
+
+  /**
+   * Hours between sunrise and sunset, rounded so that both fall on a full minute.
+   * @param {number|TimeComponents} [time]
+   */
+  #dayLength(time = game.time.components) {
+    const { hoursPerDay, minutesPerHour } = this.days;
+    const shortest = this.daylight.shortest ?? (hoursPerDay / 3);
+    const longest = this.daylight.longest ?? (hoursPerDay * 2 / 3);
+    const hours = ((shortest + longest) / 2) - (((longest - shortest) / 2) * Math.cos(solarDay(this, time) * 2 * Math.PI));
+    const half = Math.round(hours * minutesPerHour / 2) / minutesPerHour;
+    return clamp(half * 2, 0, hoursPerDay);
+  }
+
+  /** @override */
+  sunrise(time) {
+    return (this.days.hoursPerDay - this.#dayLength(time)) / 2;
+  }
+
+  /** @override */
+  sunset(time) {
+    return (this.days.hoursPerDay + this.#dayLength(time)) / 2;
+  }
+};

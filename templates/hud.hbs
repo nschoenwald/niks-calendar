@@ -1,0 +1,71 @@
+<div class="ncal-hud">
+  <div class="ncal-bar" aria-label="{{localize "NCAL.Bar.Label"}}">
+    {{#if isGM}}
+    <div class="ncal-steps back" data-no-drag aria-label="{{localize "NCAL.Bar.Back"}}">
+      {{#each back}}
+      <button type="button" class="ncal-step" data-action="step" data-direction="-1" data-index="{{index}}"></button>
+      {{/each}}
+    </div>
+    <button type="button" class="ncal-icon" data-action="toggleClock" data-no-drag><i class="fa-solid fa-play" inert></i></button>
+    {{/if}}
+    <button type="button" class="ncal-main" data-action="openCalendar" data-tooltip="NCAL.Bar.Open">
+      <span class="ncal-date" data-ncal="date"></span>
+      {{#unless (eq playerView "date")}}
+      <span class="ncal-sky" aria-hidden="true"><span class="ncal-sky-body"></span></span>
+      <span class="ncal-time" data-ncal="time"></span>
+      {{/unless}}
+      <span class="ncal-moons" hidden></span>
+      <span class="ncal-weather" hidden></span>
+    </button>
+    {{#if isGM}}
+    <button type="button" class="ncal-icon" data-action="toggleMenu" data-no-drag aria-expanded="false"
+            data-tooltip="NCAL.Bar.TimeMenu" aria-label="{{localize "NCAL.Bar.TimeMenu"}}"><i class="fa-solid fa-clock" inert></i></button>
+    <div class="ncal-steps forward" data-no-drag aria-label="{{localize "NCAL.Bar.Forward"}}">
+      {{#each forward}}
+      <button type="button" class="ncal-step" data-action="step" data-direction="1" data-index="{{index}}"></button>
+      {{/each}}
+    </div>
+    {{/if}}
+  </div>
+  <div class="ncal-info" hidden></div>
+  {{#if isGM}}
+  <section class="ncal-menu" data-no-drag hidden>
+    {{#if forward.length}}
+    <div class="ncal-menu-steps">
+      <header></header>
+      <header class="wide">{{localize "NCAL.Menu.Back"}}</header>
+      <header class="wide">{{localize "NCAL.Menu.Forward"}}</header>
+      <header></header>
+      <header>{{localize "NCAL.Menu.ToNext"}}</header><header>{{localize "NCAL.Menu.By"}}</header>
+      <header>{{localize "NCAL.Menu.By"}}</header><header>{{localize "NCAL.Menu.ToNext"}}</header>
+      {{#each forward}}
+      <span class="ncal-menu-label">{{name}}</span>
+      <button type="button" data-action="step" data-mode="next" data-direction="-1" data-index="{{index}}"></button>
+      <button type="button" data-action="step" data-mode="by" data-direction="-1" data-index="{{index}}"></button>
+      <button type="button" data-action="step" data-mode="by" data-direction="1" data-index="{{index}}"></button>
+      <button type="button" data-action="step" data-mode="next" data-direction="1" data-index="{{index}}"></button>
+      {{/each}}
+    </div>
+    {{/if}}
+    <h4>{{localize "NCAL.Menu.ToThe"}}</h4>
+    <div class="ncal-menu-row">
+      {{#each sunEvents}}
+      <button type="button" data-action="sunEvent" data-event="{{id}}">{{localize label}}</button>
+      {{/each}}
+    </div>
+    <h4>{{localize "NCAL.Menu.Input"}}</h4>
+    <div class="ncal-menu-row">
+      <input type="text" class="ncal-input" placeholder="{{localize "NCAL.Menu.InputPlaceholder"}}"
+             aria-label="{{localize "NCAL.Menu.Input"}}" autocomplete="off" spellcheck="false">
+      <button type="button" class="ncal-go" data-action="go">{{localize "NCAL.Menu.Go"}}</button>
+    </div>
+    <p class="ncal-preview"></p>
+    <div class="ncal-menu-row">
+      <button type="button" data-action="setDate"><i class="fa-solid fa-calendar-check" inert></i> {{localize "NCAL.Menu.SetDate"}}</button>
+      <button type="button" data-action="undo"><i class="fa-solid fa-rotate-left" inert></i> {{localize "NCAL.Menu.Undo"}}</button>
+      <button type="button" class="ncal-edit" data-action="editSteps" data-tooltip="NCAL.Bar.EditSteps"
+              aria-label="{{localize "NCAL.Bar.EditSteps"}}"><i class="fa-solid fa-gear" inert></i></button>
+    </div>
+  </section>
+  {{/if}}
+</div>

@@ -1,0 +1,839 @@
+/* Nik's Calendar
+   Colors come from Foundry's variables: the bar uses the ones of the interface controls (Core Interface theme), the
+   windows the ones of applications (Core Apps theme), so both follow light, dark and Carolingian UI. Only the sky and
+   the moons have fixed colors. */
+
+/* ---------------------------------------- */
+/*  Bar                                     */
+/* ---------------------------------------- */
+
+#niks-calendar-hud {
+  --ncal-button-size: 28px;
+  position: relative;
+  flex: none;
+  width: fit-content;
+  height: auto;
+  background: none;
+  border: none;
+  max-width: 100%;
+  margin: 16px;
+  font-size: var(--font-size-12, 0.75rem);
+  color: var(--control-icon-color);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#niks-calendar-hud[data-dock="bottom"] {
+  margin-block: 8px;
+}
+
+#niks-calendar-hud [hidden] {
+  display: none !important;
+}
+
+#niks-calendar-hud .ncal-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+#niks-calendar-hud .ncal-bar,
+#niks-calendar-hud .ncal-info,
+#niks-calendar-hud .ncal-menu {
+  /* The color of Foundry's buttons, but as solid as the hotbar: they are see-through, which is too weak for text.
+     Users who want to see more of the map have the opacity setting. */
+  background: rgb(from var(--control-bg-color) r g b / 0.95);
+  border: 1px solid var(--control-border-color);
+  border-radius: 4px;
+  pointer-events: all;
+}
+
+#niks-calendar-hud .ncal-bar {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px;
+}
+
+#niks-calendar-hud button {
+  flex: none;
+  width: auto;
+  height: var(--ncal-button-size);
+  min-height: 0;
+  margin: 0;
+  padding: 0 6px;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-shadow: none;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+#niks-calendar-hud button:hover:not(:disabled) {
+  background: rgb(from currentcolor r g b / 0.12);
+  color: var(--control-hover-icon-color);
+}
+
+#niks-calendar-hud button:focus-visible {
+  outline: 2px solid var(--color-warm-2, #c9593f);
+  outline-offset: -2px;
+}
+
+#niks-calendar-hud button:disabled {
+  opacity: 0.45;
+}
+
+#niks-calendar-hud .ncal-steps {
+  display: flex;
+}
+
+#niks-calendar-hud .ncal-step {
+  min-width: 36px;
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+#niks-calendar-hud .ncal-step.next {
+  min-width: 36px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#niks-calendar-hud .ncal-icon {
+  width: var(--ncal-button-size);
+  padding: 0;
+}
+
+#niks-calendar-hud .ncal-icon.running {
+  color: var(--color-level-success, #4c9a4c);
+}
+
+#niks-calendar-hud .ncal-icon.held {
+  opacity: 0.6;
+}
+
+#niks-calendar-hud .ncal-main {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 10px;
+  font-size: var(--font-size-13, 0.8125rem);
+  cursor: grab;
+}
+
+#niks-calendar-hud .ncal-date {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#niks-calendar-hud .ncal-time {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sky: a day and a night picture on top of each other, --ncal-night fades between them */
+#niks-calendar-hud .ncal-sky {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: linear-gradient(to bottom, #4a90c8, #a9d2ea);
+}
+
+#niks-calendar-hud .ncal-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 35%, #fff 0.6px, transparent 1px),
+    radial-gradient(circle at 38% 65%, #fff 0.5px, transparent 1px),
+    radial-gradient(circle at 62% 25%, #fff 0.7px, transparent 1px),
+    radial-gradient(circle at 84% 60%, #fff 0.6px, transparent 1px),
+    linear-gradient(to bottom, #0b1030, #2a2f5c);
+  opacity: var(--ncal-night, 0);
+}
+
+/* Glow around dawn and dusk, strongest halfway between day and night */
+#niks-calendar-hud .ncal-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 20%, #f08a4b);
+  opacity: calc(3 * var(--ncal-night, 0) * (1 - var(--ncal-night, 0)));
+}
+
+#niks-calendar-hud .ncal-sky-body {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: calc(3px + var(--ncal-progress, 0) * (100% - 18px));
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffd84d;
+  box-shadow: 0 0 5px #ffd84d;
+}
+
+#niks-calendar-hud .ncal-sky.night .ncal-sky-body {
+  background: #e4e7f2;
+  box-shadow: 0 0 4px #e4e7f2;
+}
+
+/* Second line */
+#niks-calendar-hud .ncal-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 10px;
+  max-width: 100%;
+  padding: 2px 10px;
+  line-height: 18px;
+}
+
+#niks-calendar-hud .ncal-moons,
+#niks-calendar-hud .ncal-weather {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+#niks-calendar-hud .ncal-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.niks-calendar .ncal-moon {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.niks-calendar .ncal-moon-dark {
+  fill: #2b2d3a;
+}
+
+.niks-calendar .ncal-moon-rim {
+  fill: none;
+  stroke: #8a8a94;
+  stroke-width: 1;
+}
+
+/* Bottom dock: the info line sits above the bar */
+#niks-calendar-hud[data-dock="bottom"] .ncal-info {
+  order: -1;
+}
+
+/* Time menu */
+#niks-calendar-hud .ncal-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  z-index: 10;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: 10px;
+  translate: -50% 0;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.5);
+}
+
+#niks-calendar-hud[data-dock="bottom"] .ncal-menu {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+#niks-calendar-hud .ncal-menu h4 {
+  margin: 10px 0 4px;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: bold;
+  color: inherit;
+  border: none;
+}
+
+#niks-calendar-hud .ncal-menu button,
+#niks-calendar-hud .ncal-menu .ncal-input {
+  border-color: rgb(from currentcolor r g b / 0.3);
+}
+
+#niks-calendar-hud .ncal-menu-steps {
+  display: grid;
+  grid-template-columns: 1fr repeat(4, 66px);
+  gap: 3px;
+  align-items: center;
+}
+
+#niks-calendar-hud .ncal-menu-steps header {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  font-size: var(--font-size-11, 0.6875rem);
+  line-height: 1.1;
+  text-align: center;
+  opacity: 0.8;
+}
+
+#niks-calendar-hud .ncal-menu-steps header.wide {
+  grid-column: span 2;
+  font-size: inherit;
+  font-weight: bold;
+  opacity: 1;
+}
+
+#niks-calendar-hud .ncal-menu-steps button {
+  overflow: hidden;
+  padding: 0 2px;
+  text-overflow: ellipsis;
+}
+
+#niks-calendar-hud .ncal-menu-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#niks-calendar-hud .ncal-menu-row button {
+  flex: 1 1 auto;
+}
+
+#niks-calendar-hud .ncal-menu-row .ncal-go,
+#niks-calendar-hud .ncal-menu-row .ncal-edit {
+  flex: 0 0 auto;
+}
+
+#niks-calendar-hud .ncal-input {
+  flex: 1;
+  width: auto;
+  height: var(--ncal-button-size);
+  color: inherit;
+  background: rgb(from var(--control-icon-color) r g b / 0.1);
+  border: 1px solid var(--control-border-color);
+}
+
+#niks-calendar-hud .ncal-input::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+
+#niks-calendar-hud .ncal-preview {
+  min-height: 1.3em;
+  margin: 4px 0 8px;
+  line-height: 1.3;
+}
+
+#niks-calendar-hud .ncal-preview.invalid {
+  color: var(--color-level-error, #c03535);
+}
+
+/* The user's opacity, until the bar is used. The time menu is always opaque. */
+#niks-calendar-hud .ncal-bar,
+#niks-calendar-hud .ncal-info {
+  opacity: var(--ncal-opacity, 1);
+  transition: opacity 0.2s;
+}
+
+#niks-calendar-hud:is(:hover, .dragging, :has(:focus-visible), :has(.ncal-menu:not([hidden]))) :is(.ncal-bar, .ncal-info) {
+  opacity: 1;
+}
+
+/* Dragging */
+#niks-calendar-hud.dragging {
+  z-index: 100;
+  opacity: 0.85;
+}
+
+#niks-calendar-hud.dragging .ncal-main {
+  cursor: grabbing;
+}
+
+.ncal-dock-marker {
+  position: fixed;
+  z-index: calc(var(--z-index-app, 100) - 1);
+  height: 64px;
+  background: rgb(from var(--color-warm-2, #c9593f) r g b / 0.12);
+  border: 2px dashed var(--color-warm-2, #c9593f);
+  border-radius: 8px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.ncal-dock-marker.top {
+  top: 8px;
+}
+
+.ncal-dock-marker.bottom {
+  bottom: 8px;
+}
+
+.ncal-dock-marker.target {
+  background: rgb(from var(--color-warm-2, #c9593f) r g b / 0.35);
+  opacity: 1;
+}
+
+/* Combat */
+#niks-calendar-hud.ncal-hidden {
+  display: none;
+}
+
+#niks-calendar-hud.ncal-small .ncal-info,
+#niks-calendar-hud.ncal-small .ncal-steps,
+#niks-calendar-hud.ncal-small .ncal-moons,
+#niks-calendar-hud.ncal-small .ncal-weather,
+#niks-calendar-hud.ncal-small .ncal-sky {
+  display: none;
+}
+
+/* Carolingian UI: below its scene navigation, like it does with the calendar of dnd5e. Its combat dock starts at the
+   same place, so the bar moves below that one. */
+body.crlngn-ui.crlngn-scene-nav #niks-calendar-hud[data-dock="top"] {
+  margin-block-start: calc(var(--scene-nav-offset, 0px) + 10px);
+}
+
+/* ---------------------------------------- */
+/*  Windows                                 */
+/* ---------------------------------------- */
+
+.niks-calendar .ncal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.niks-calendar .ncal-form .hint {
+  margin: 0;
+}
+
+.niks-calendar .ncal-date-fields {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.niks-calendar .ncal-date-fields input {
+  flex: 0 0 4.5rem;
+  width: 4.5rem;
+}
+
+.niks-calendar .ncal-date-fields select {
+  flex: 1;
+  min-width: 0;
+}
+
+.niks-calendar .ncal-time-fields {
+  justify-content: flex-start;
+}
+
+.niks-calendar .ncal-time-fields input {
+  flex: 0 0 4.5rem;
+  width: 4.5rem;
+}
+
+.niks-calendar .ncal-time-fields span {
+  flex: none;
+}
+
+.niks-calendar .ncal-form .ncal-preview {
+  margin: 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.niks-calendar .ncal-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.niks-calendar .ncal-choice small,
+.niks-calendar .ncal-day-details small {
+  display: block;
+  color: var(--color-form-hint, inherit);
+}
+
+.niks-calendar .ncal-file-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.niks-calendar .ncal-icons .form-fields {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.25rem;
+}
+
+.niks-calendar .ncal-icons .form-fields label {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.niks-calendar .ncal-icons input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.niks-calendar .ncal-icons label:has(:checked) {
+  border-color: currentcolor;
+  background: rgb(from currentcolor r g b / 0.15);
+}
+
+.niks-calendar .ncal-icons label:has(:focus-visible) {
+  outline: 2px solid var(--color-warm-2, #c9593f);
+}
+
+.niks-calendar prose-mirror {
+  height: 180px;
+}
+
+.niks-calendar .ncal-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.niks-calendar .ncal-step-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.niks-calendar .ncal-step-row input {
+  flex: 0 0 5rem;
+}
+
+.niks-calendar .ncal-step-row button {
+  flex: none;
+}
+
+.niks-calendar .ncal-handle {
+  padding: 0.35rem;
+  cursor: grab;
+}
+
+/* Month view */
+.ncal-month .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ncal-month-view {
+  --ncal-line: rgb(from currentcolor r g b / 0.2);
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 240px;
+  height: 100%;
+}
+
+.ncal-month-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.ncal-month-nav h3 {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  border: none;
+}
+
+.ncal-month-nav button {
+  flex: none;
+}
+
+.ncal-grid-area {
+  grid-area: 2 / 1;
+  overflow-y: auto;
+  padding: 0 0.75rem 0.75rem;
+}
+
+.ncal-weekdays,
+.ncal-weeks .ncal-days {
+  display: grid;
+  grid-template-columns: repeat(var(--ncal-columns), minmax(0, 1fr));
+}
+
+.ncal-weekdays span {
+  overflow: hidden;
+  padding: 0.25rem;
+  font-size: var(--font-size-12, 0.75rem);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ncal-weeks .ncal-days {
+  border-top: 1px solid var(--ncal-line);
+  border-left: 1px solid var(--ncal-line);
+}
+
+.ncal-blank,
+.niks-calendar .ncal-day {
+  border: 0 solid var(--ncal-line);
+  border-width: 0 1px 1px 0;
+  border-radius: 0;
+}
+
+.ncal-band {
+  margin: 0.5rem 0;
+}
+
+.ncal-band h4 {
+  margin: 0 0 0.25rem;
+  font-size: var(--font-size-14, 0.875rem);
+  border: none;
+}
+
+.ncal-band .ncal-days {
+  display: flex;
+  border-top: 1px solid var(--ncal-line);
+  border-left: 1px solid var(--ncal-line);
+}
+
+.ncal-band .ncal-day {
+  flex: 1;
+}
+
+.niks-calendar .ncal-day {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 62px;
+  margin: 0;
+  padding: 3px;
+  font-family: inherit;
+  font-size: var(--font-size-11, 0.6875rem);
+  line-height: 1.3;
+  text-align: start;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+
+.niks-calendar .ncal-day:hover {
+  background: rgb(from currentcolor r g b / 0.08);
+}
+
+.niks-calendar .ncal-day:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+
+.niks-calendar .ncal-day.past .ncal-number,
+.niks-calendar .ncal-day.past .ncal-day-icons {
+  opacity: 0.55;
+}
+
+.niks-calendar .ncal-day.selected {
+  background: rgb(from currentcolor r g b / 0.14);
+}
+
+.niks-calendar .ncal-day.today .ncal-number {
+  min-width: 1.7em;
+  padding: 0 0.3em;
+  text-align: center;
+  color: #fff;
+  background: var(--color-warm-2, #c9593f);
+  border-radius: 1em;
+}
+
+.ncal-day-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.ncal-number {
+  font-size: var(--font-size-13, 0.8125rem);
+  font-weight: bold;
+}
+
+.ncal-day-icons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Long weeks: no room for everything */
+@container (max-width: 40px) {
+  .ncal-day-icons i {
+    display: none;
+  }
+}
+
+.niks-calendar .ncal-day .ncal-moon {
+  width: 12px;
+  height: 12px;
+}
+
+.ncal-festival,
+.ncal-event,
+.ncal-more {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ncal-festival {
+  font-style: italic;
+}
+
+.ncal-event {
+  padding-inline-start: 4px;
+  border-inline-start: 3px solid var(--ncal-event);
+}
+
+.ncal-event.hidden-event {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.ncal-day-details {
+  grid-area: 1 / 2 / span 2;
+  overflow-y: auto;
+  padding: 0.75rem;
+  border-inline-start: 1px solid var(--ncal-line);
+}
+
+.ncal-day-details h4,
+.ncal-day-details h5 {
+  margin: 0 0 0.5rem;
+  border: none;
+}
+
+.ncal-day-details h5 {
+  margin-top: 0.75rem;
+}
+
+.ncal-day-details dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.75rem;
+  margin: 0;
+}
+
+.ncal-day-details dt {
+  font-weight: normal;
+  text-shadow: none;
+}
+
+.ncal-day-details dd {
+  margin: 0;
+  text-align: end;
+}
+
+.ncal-day-details ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ncal-day-details li,
+.ncal-detail-weather {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.ncal-detail-weather {
+  margin-top: 0.5rem;
+}
+
+.ncal-day-details li > span,
+.ncal-detail-weather > span,
+.niks-calendar .ncal-link {
+  flex: 1;
+  min-width: 0;
+}
+
+.ncal-day-details .ncal-moon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.niks-calendar .ncal-link {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  text-align: start;
+  white-space: normal;
+  color: inherit;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.niks-calendar .ncal-link:hover {
+  text-decoration: underline;
+}
+
+.ncal-day-details button.icon {
+  flex: none;
+}
+
+.ncal-none {
+  opacity: 0.7;
+}
+
+.ncal-detail-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+/* ---------------------------------------- */
+/*  Chat                                    */
+/* ---------------------------------------- */
+
+.chat-message .ncal-reminder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-message .ncal-reminder li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.chat-message .ncal-reminder small {
+  display: block;
+}

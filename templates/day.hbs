@@ -1,0 +1,12 @@
+<button type="button" class="ncal-day {{cssClass}}" data-action="selectDay" data-day="{{day}}" aria-label="{{label}}">
+  <span class="ncal-day-top">
+    <span class="ncal-number">{{number}}</span>
+    <span class="ncal-day-icons">
+      {{#each moons}}<span data-tooltip-text="{{tooltip}}">{{{icon}}}</span>{{/each}}
+      {{#if weather}}<i class="{{weather.icon}}" data-tooltip-text="{{weather.tooltip}}"></i>{{/if}}
+    </span>
+  </span>
+  {{#if festival}}<span class="ncal-festival">{{festival}}</span>{{/if}}
+  {{#each events}}<span class="ncal-event{{#if hidden}} hidden-event{{/if}}" style="--ncal-event: {{color}}">{{name}}</span>{{/each}}
+  {{#if more}}<span class="ncal-more">{{more}}</span>{{/if}}
+</button>

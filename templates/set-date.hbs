@@ -1,0 +1,26 @@
+<section class="ncal-form">
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Start"}}</label>
+    <div class="form-fields">{{> "modules/niks-calendar/templates/date-fields.hbs"}}</div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Time"}}</label>
+    <div class="form-fields ncal-time-fields">
+      <input type="number" name="time.hour" value="{{time.hour}}" min="0" max="{{maxHour}}" step="1" required aria-label="{{localize "NCAL.SetDate.Hour"}}">
+      <span>:</span>
+      <input type="number" name="time.minute" value="{{time.minute}}" min="0" max="{{maxMinute}}" step="1" required aria-label="{{localize "NCAL.SetDate.Minute"}}">
+    </div>
+  </div>
+  <p class="ncal-preview"></p>
+  <fieldset>
+    <legend>{{localize "NCAL.SetDate.Mode"}}</legend>
+    <label class="ncal-choice">
+      <input type="radio" name="mode" value="pass" checked>
+      <span>{{localize "NCAL.SetDate.Pass"}}<small>{{localize "NCAL.SetDate.PassHint"}}</small></span>
+    </label>
+    <label class="ncal-choice">
+      <input type="radio" name="mode" value="correct">
+      <span>{{localize "NCAL.SetDate.Correct"}}<small>{{localize "NCAL.SetDate.CorrectHint"}}</small></span>
+    </label>
+  </fieldset>
+</section>

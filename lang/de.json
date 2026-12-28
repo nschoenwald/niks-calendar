@@ -1,0 +1,430 @@
+{
+  "NCAL": {
+    "Format": {
+      "DayMonth": "{day}. {month}",
+      "DateYear": "{date} {year}",
+      "WeekdayDate": "{weekday}, {date}",
+      "DateTime": "{date}, {time}"
+    },
+    "Season": {
+      "Winter": "Winter",
+      "Spring": "Frühling",
+      "Summer": "Sommer",
+      "Autumn": "Herbst",
+      "LowSummer": "Niedersommer",
+      "HighSummer": "Hochsommer",
+      "HighSun": "Hohe Sonne",
+      "SunDescending": "Sinkende Sonne",
+      "SunAscending": "Steigende Sonne"
+    },
+    "Moon": {
+      "Moon": "Mond"
+    },
+    "Phase": {
+      "Full": "Vollmond",
+      "WaningGibbous": "Abnehmender Mond",
+      "LastQuarter": "Letztes Viertel",
+      "WaningCrescent": "Abnehmende Sichel",
+      "New": "Neumond",
+      "WaxingCrescent": "Zunehmende Sichel",
+      "FirstQuarter": "Erstes Viertel",
+      "WaxingGibbous": "Zunehmender Mond"
+    },
+    "PartOfDay": {
+      "Dawn": "Morgendämmerung",
+      "Morning": "Vormittag",
+      "Noon": "Mittag",
+      "Afternoon": "Nachmittag",
+      "LateAfternoon": "Später Nachmittag",
+      "Dusk": "Abenddämmerung",
+      "Evening": "Abend",
+      "Midnight": "Mitternacht",
+      "Night": "Nacht"
+    },
+    "Calendar": {
+      "gregorian": "Gregorianisch",
+      "simple": "Einfacher Fantasy-Kalender",
+      "golarion": "Golarion: Absalom Reckoning (Pathfinder)",
+      "golarion-imperial": "Golarion: Imperial Calendar (Pathfinder, Tian Xia)",
+      "pact-standard": "Pact Standard (Starfinder)",
+      "greyhawk-classic": "Greyhawk, klassisch (364 Tage)",
+      "barovia": "Barovia (Ravenloft)",
+      "krynn": "Krynn (Dragonlance)",
+      "athas": "Athas (Dark Sun)",
+      "mystara": "Mystara",
+      "cerilia": "Cerilia (Birthright)"
+    },
+    "Simple": {
+      "Month1": "Erster Monat",
+      "Month2": "Zweiter Monat",
+      "Month3": "Dritter Monat",
+      "Month4": "Vierter Monat",
+      "Month5": "Fünfter Monat",
+      "Month6": "Sechster Monat",
+      "Month7": "Siebter Monat",
+      "Month8": "Achter Monat",
+      "Month9": "Neunter Monat",
+      "Month10": "Zehnter Monat",
+      "Month11": "Elfter Monat",
+      "Month12": "Zwölfter Monat",
+      "Day1": "Ersttag",
+      "Day2": "Zweittag",
+      "Day3": "Dritttag",
+      "Day4": "Vierttag",
+      "Day5": "Fünfttag",
+      "Day6": "Sechsttag",
+      "Day7": "Siebttag"
+    },
+    "Athas": {
+      "Day1": "Tag 1",
+      "Day2": "Tag 2",
+      "Day3": "Tag 3",
+      "Day4": "Tag 4",
+      "Day5": "Tag 5",
+      "Day6": "Tag 6",
+      "Day7": "Tag 7",
+      "Day8": "Tag 8",
+      "Day9": "Tag 9",
+      "Day10": "Tag 10",
+      "Day11": "Tag 11",
+      "Day12": "Tag 12",
+      "Day13": "Tag 13",
+      "Day14": "Tag 14",
+      "Day15": "Tag 15"
+    },
+    "Unit": {
+      "minute": "Minuten",
+      "hour": "Stunden",
+      "day": "Tage",
+      "week": "Wochen",
+      "month": "Monate",
+      "year": "Jahre"
+    },
+    "UnitShort": {
+      "minute": "{n}m",
+      "hour": "{n}h",
+      "day": "{n}T",
+      "week": "{n}W",
+      "month": "{n}Mo",
+      "year": "{n}J"
+    },
+    "SunEvent": {
+      "dawn": "Morgengrauen",
+      "noon": "Mittag",
+      "dusk": "Abenddämmerung",
+      "midnight": "Mitternacht",
+      "event": "Nächster Termin"
+    },
+    "Climate": {
+      "temperate": "Gemäßigt",
+      "coastal": "Küste",
+      "continental": "Kontinental",
+      "arctic": "Arktisch",
+      "desert": "Wüste",
+      "tropical": "Tropisch",
+      "none": "Kein Wetter"
+    },
+    "Weather": {
+      "Label": "Wetter",
+      "clear": "Klar",
+      "cloudy": "Leicht bewölkt",
+      "overcast": "Bedeckt",
+      "fog": "Nebel",
+      "rain": "Regen",
+      "storm": "Sturm",
+      "snow": "Schnee",
+      "blizzard": "Schneesturm",
+      "heat": "Hitze",
+      "WindLabel": "Wind",
+      "Wind": {
+        "none": "Windstill",
+        "light": "Leichter Wind",
+        "strong": "Starker Wind"
+      },
+      "Extreme": "Extremes Wetter. Vielleicht haben deine Regeln etwas dazu.",
+      "Change": "Wetter ändern",
+      "ChangeTitle": "Wetter: {date}",
+      "Type": "Wetter",
+      "Temperature": "Temperatur ({unit})",
+      "TemperatureHint": "Leer lassen für eine passende.",
+      "Days": "Für wie viele Tage",
+      "Roll": "Neu würfeln",
+      "Reset": "Änderungen zurücknehmen",
+      "Changed": "Von der SL geändert"
+    },
+    "Bar": {
+      "Label": "Kalenderleiste",
+      "Open": "Kalender öffnen",
+      "Back": "Zurück",
+      "Forward": "Vor",
+      "ClockStart": "Uhr starten",
+      "ClockStop": "Uhr anhalten",
+      "ClockHeld": "Die Uhr wartet (Spiel pausiert oder Kampf läuft)",
+      "TimeMenu": "Zeit ändern",
+      "MoveTop": "Nach oben verschieben",
+      "MoveBottom": "Nach unten verschieben",
+      "Hide": "Leiste ausblenden",
+      "Hidden": "Die Kalenderleiste ist ausgeblendet. Einblenden kannst du sie im Kalenderfenster, in den Einstellungen oder mit {key}.",
+      "EditSteps": "Zeitknöpfe bearbeiten",
+      "TooltipBy": "{result}. Mit Umschalt: {other}",
+      "Today": "Heute, {time}"
+    },
+    "Menu": {
+      "Back": "Zurück",
+      "Forward": "Vor",
+      "By": "Um",
+      "ToNext": "Zum nächsten vollen",
+      "ToThe": "Zum nächsten Zeitpunkt",
+      "Input": "Zeit eingeben",
+      "InputPlaceholder": "45m, 1t 4h, -2h, 18:30, >15m",
+      "InputHint": "Eine Dauer, eine Uhrzeit, oder > und eine Dauer für die nächste volle.",
+      "Invalid": "Nicht verstanden",
+      "Go": "Los",
+      "SetDate": "Datum und Uhrzeit setzen…",
+      "Undo": "Rückgängig",
+      "UndoHint": "Zurück zu {date}. Abgelaufene Effekte und aufgefrischte Anwendungen kommen nicht wieder.",
+      "NoUndo": "Nichts rückgängig zu machen",
+      "NoEvent": "Kein Termin im nächsten Jahr"
+    },
+    "Steps": {
+      "MenuHint": "Wähle die Zeitknöpfe auf deiner Kalenderleiste.",
+      "Title": "Zeitknöpfe",
+      "Hint": "Die Knöpfe auf deiner Kalenderleiste, höchstens {max}. Zum Sortieren ziehen.",
+      "Add": "Knopf hinzufügen",
+      "Remove": "Entfernen",
+      "Reset": "Standardknöpfe",
+      "Value": "Anzahl",
+      "Unit": "Einheit"
+    },
+    "SetDate": {
+      "Title": "Datum und Uhrzeit setzen",
+      "Year": "Jahr",
+      "Month": "Monat",
+      "Day": "Tag",
+      "Hour": "Stunde",
+      "Minute": "Minute",
+      "Mode": "Was passiert?",
+      "Pass": "Zeit vergeht",
+      "PassHint": "Erholung, Erinnerungen und alles andere, was von der Zeit abhängt, passiert.",
+      "Correct": "Nur das Datum korrigieren",
+      "CorrectHint": "Keine Erholung und keine Erinnerungen. Effekte mit Dauer können trotzdem ablaufen.",
+      "Submit": "Setzen"
+    },
+    "Setup": {
+      "Title": "Kalender einrichten",
+      "Menu": {
+        "Name": "Kalender und Klima",
+        "Label": "Kalender einrichten",
+        "Hint": "Wähle Kalender, aktuelles Datum und Klima deiner Welt. Kalender importieren oder exportieren."
+      },
+      "Intro": "Wähle einen Kalender und das aktuelle Datum. Beides kannst du jederzeit ändern.",
+      "Calendar": "Kalender",
+      "CalendarHint": "„Vom System“ behält den Kalender deines Spielsystems.",
+      "FromSystem": "Vom System",
+      "GroupGeneral": "Allgemein",
+      "GroupSettings": "Spielwelten",
+      "GroupModules": "Aus Modulen",
+      "GroupOwn": "Eigene Kalender",
+      "Date": "Aktuelles Datum und Uhrzeit",
+      "DateHint": "Eine Änderung korrigiert nur das Datum: keine Erholung und keine Erinnerungen.",
+      "Climate": "Klima",
+      "ClimateHint": "Wähle ein Klima, um das Wetter einzuschalten. Szenen können ein eigenes Klima haben.",
+      "Import": "Importieren…",
+      "Export": "Exportieren",
+      "Delete": "Kalender löschen",
+      "DeleteConfirm": "Den Kalender „{name}“ löschen? Das kann nicht rückgängig gemacht werden.",
+      "Imported": "Der Kalender „{name}“ wurde importiert. Speichere, um ihn zu verwenden.",
+      "ImportHint": "Wähle eine JSON-Datei mit einem Kalender. Ein eigener Kalender mit demselben Namen wird ersetzt.",
+      "File": "Datei",
+      "Save": "Speichern",
+      "InUse": "Der verwendete Kalender kann nicht gelöscht werden."
+    },
+    "Month": {
+      "Title": "Kalender",
+      "Previous": "Voriger Monat",
+      "Next": "Nächster Monat",
+      "PreviousYear": "Voriges Jahr",
+      "NextYear": "Nächstes Jahr",
+      "Today": "Heute",
+      "Sunrise": "Sonnenaufgang",
+      "Sunset": "Sonnenuntergang",
+      "Moons": "Monde",
+      "Events": "Termine",
+      "NoEvents": "Keine Termine",
+      "NewEvent": "Neuer Termin",
+      "GoTo": "Datum auf diesen Tag setzen",
+      "ShowBar": "Kalenderleiste einblenden",
+      "HideBar": "Kalenderleiste ausblenden",
+      "MoreEvents": "{n} weitere",
+      "Season": "Jahreszeit"
+    },
+    "Event": {
+      "Title": "Termin",
+      "TitleNew": "Neuer Termin",
+      "Name": "Name",
+      "NamePlaceholder": "Name des Termins",
+      "AllDay": "Ganztägig",
+      "Start": "Datum",
+      "Time": "Uhrzeit",
+      "Days": "Dauer in Tagen",
+      "Repeat": "Wiederholen",
+      "Every": "Alle",
+      "EveryHint": "1 = jedes Mal, 2 = jedes zweite Mal, und so weiter.",
+      "MoonField": "Mond",
+      "Ends": "Endet an einem Datum",
+      "Until": "Letztes Datum",
+      "Unit": {
+        "none": "Einmalig",
+        "day": "Täglich",
+        "week": "Wöchentlich",
+        "month": "Monatlich",
+        "year": "Jährlich",
+        "moon": "Jeden Vollmond"
+      },
+      "Visibility": "Sichtbar für",
+      "VisibleGM": "Nur SL",
+      "VisiblePlayers": "Alle",
+      "Remind": "Erinnerung im Chat",
+      "RemindNone": "Keine",
+      "RemindGm": "An die SL",
+      "RemindPlayers": "An alle",
+      "RemindHint": "Verborgene Termine erinnern nur die SL.",
+      "Color": "Farbe",
+      "Icon": "Symbol",
+      "Text": "Beschreibung",
+      "Save": "Speichern",
+      "Edit": "Termin bearbeiten",
+      "Open": "Text öffnen",
+      "Delete": "Termin löschen",
+      "DeleteConfirm": "„{name}“ mitsamt Text löschen? Das kann nicht rückgängig gemacht werden.",
+      "Journal": "Kalender",
+      "Broken": "Der Termin „{name}“ hat unlesbare Daten und wird nicht angezeigt.",
+      "Icons": {
+        "calendar": "Kalender",
+        "star": "Stern",
+        "festival": "Fest",
+        "battle": "Kampf",
+        "crown": "Krone",
+        "religion": "Religion",
+        "birthday": "Geburtstag",
+        "death": "Tod",
+        "travel": "Reise",
+        "trade": "Handel",
+        "quest": "Auftrag",
+        "magic": "Magie"
+      }
+    },
+    "Reminder": {
+      "Title": "Kalender",
+      "More": "und {n} weitere"
+    },
+    "Scene": {
+      "Legend": "Kalender",
+      "Darkness": "Dunkelheit folgt der Tageszeit",
+      "DarknessHint": "Automatisch: nur in Szenen mit globaler Beleuchtung. Eine gesperrte Dunkelheitsstufe wird nie geändert.",
+      "Weather": "Wetter als Szeneneffekt zeigen",
+      "WeatherHint": "Automatisch: nur in Szenen mit globaler Beleuchtung. Braucht „Wetter auf Szenen“ in den Moduleinstellungen.",
+      "Climate": "Klima",
+      "ClimateHint": "Das Wetter in dieser Szene.",
+      "Auto": "Automatisch",
+      "Yes": "Ja",
+      "No": "Nein",
+      "WorldClimate": "Wie in der Welt"
+    },
+    "Settings": {
+      "DefaultDock": {
+        "Name": "Standardposition",
+        "Hint": "Wo die Leiste bei allen ist, die sie nicht verschoben haben."
+      },
+      "PlayerView": {
+        "Name": "Was Spieler sehen",
+        "Hint": "Wie genau Spieler die Zeit sehen."
+      },
+      "Daylight": {
+        "Name": "Sonnenauf- und -untergang",
+        "Hint": "Nach Jahreszeit, oder immer bei einem Viertel und drei Vierteln des Tages (6:00 und 18:00 Uhr)."
+      },
+      "Darkness": {
+        "Name": "Szenen werden nachts dunkel",
+        "Hint": "Ändert die Dunkelheitsstufe von Szenen mit globaler Beleuchtung. Jede Szene kann das in ihrem Reiter „Umgebung“ selbst festlegen."
+      },
+      "NightDarkness": {
+        "Name": "Dunkelheit bei Nacht",
+        "Hint": "Die Dunkelheitsstufe mitten in der Nacht."
+      },
+      "Moonlight": {
+        "Name": "Mondlicht",
+        "Hint": "Nächte mit Vollmond sind etwas heller."
+      },
+      "WeatherEffects": {
+        "Name": "Wetter auf Szenen",
+        "Hint": "Zeigt Regen, Schnee und Nebel mit den Szeneneffekten von Foundry, in Szenen mit globaler Beleuchtung. Beim Wechsel des Effekts wird die Szene neu gezeichnet."
+      },
+      "ClockSpeed": {
+        "Name": "Geschwindigkeit der laufenden Uhr",
+        "Hint": "Wie viele Sekunden im Spiel pro echter Sekunde vergehen. 1 ist Echtzeit, 60 ist eine Minute pro Sekunde."
+      },
+      "BarVisible": {
+        "Name": "Kalenderleiste anzeigen"
+      },
+      "ShowMoons": {
+        "Name": "Monde auf der Leiste anzeigen",
+        "Hint": "Das Kalenderfenster zeigt sie immer."
+      },
+      "ShowClock": {
+        "Name": "Start/Stopp-Knopf der Uhr anzeigen",
+        "Hint": "Nur für SL. Solange die Uhr läuft, ist der Knopf immer sichtbar, damit du sie anhalten kannst."
+      },
+      "Opacity": {
+        "Name": "Deckkraft der Leiste",
+        "Hint": "1 ist voll sichtbar. Solange du auf die Leiste zeigst, ist sie immer voll sichtbar."
+      },
+      "ClickMode": {
+        "Name": "Klick auf einen Zeitknopf",
+        "Hint": "Umschalt und Klick macht das jeweils andere."
+      },
+      "CombatMode": {
+        "Name": "Leiste im Kampf"
+      },
+      "TemperatureUnit": {
+        "Name": "Temperatureinheit"
+      },
+      "Choice": {
+        "Top": "Oben",
+        "Bottom": "Unten",
+        "Exact": "Genaue Uhrzeit",
+        "Part": "Tageszeit",
+        "Date": "Nur Datum",
+        "Seasonal": "Nach Jahreszeit",
+        "Fixed": "Immer gleich",
+        "By": "Um diese Dauer weiter",
+        "Next": "Zum nächsten vollen",
+        "Small": "Kleinere Leiste",
+        "HideBar": "Ausblenden",
+        "Keep": "Keine Änderung",
+        "Celsius": "Celsius",
+        "Fahrenheit": "Fahrenheit"
+      }
+    },
+    "Keys": {
+      "ToggleBar": "Kalenderleiste ein- oder ausblenden",
+      "OpenCalendar": "Kalender öffnen",
+      "Forward": "Zeit vor (erster Knopf)",
+      "Back": "Zeit zurück (erster Knopf)"
+    },
+    "Errors": {
+      "Conflict": "Nik's Calendar ist aus, weil {module} aktiv ist. Nur eines von beiden kann den Kalender führen.",
+      "OnlyGM": "Nur die SL kann die Zeit ändern.",
+      "NoMonths": "Der Kalender hat keine Monate.",
+      "NoWeekdays": "Der Kalender hat keine Wochentage.",
+      "YearLength": "Die Monate haben zusammen {total} Tage, das Jahr aber {expected}.",
+      "MonthLength": "Jeder Monat braucht eine ganze Zahl an Tagen.",
+      "MonthPosition": "Ein Fest oder Mond nennt einen Monat, den es nicht gibt.",
+      "UnknownCalendar": "Den Kalender „{id}“ gibt es nicht.",
+      "Fallback": "Der gewählte Kalender kann nicht verwendet werden, stattdessen gilt der Kalender des Systems. {error}",
+      "NoJSON": "Die Datei ist kein gültiges JSON.",
+      "NoCalendar": "Die Datei enthält keinen Kalender.",
+      "InvalidDate": "Dieses Datum gibt es nicht."
+    }
+  }
+}

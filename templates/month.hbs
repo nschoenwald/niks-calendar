@@ -1,0 +1,76 @@
+<div class="ncal-month-view">
+  <nav class="ncal-month-nav">
+    <button type="button" class="icon fa-solid fa-angles-left" data-action="year" data-step="-1" data-tooltip="NCAL.Month.PreviousYear" aria-label="{{localize "NCAL.Month.PreviousYear"}}"></button>
+    <button type="button" class="icon fa-solid fa-angle-left" data-action="page" data-step="-1" data-tooltip="NCAL.Month.Previous" aria-label="{{localize "NCAL.Month.Previous"}}"></button>
+    <h3>{{title}}</h3>
+    <button type="button" class="icon fa-solid fa-angle-right" data-action="page" data-step="1" data-tooltip="NCAL.Month.Next" aria-label="{{localize "NCAL.Month.Next"}}"></button>
+    <button type="button" class="icon fa-solid fa-angles-right" data-action="year" data-step="1" data-tooltip="NCAL.Month.NextYear" aria-label="{{localize "NCAL.Month.NextYear"}}"></button>
+    <button type="button" class="ncal-today" data-action="today">{{localize "NCAL.Month.Today"}}</button>
+  </nav>
+
+  <div class="ncal-grid-area" style="--ncal-columns: {{columns}}">
+    {{#each blocks}}
+    {{#if festival}}
+    <section class="ncal-band">
+      {{#if name}}<h4>{{name}}</h4>{{/if}}
+      <div class="ncal-days">{{#each days}}{{> "modules/niks-calendar/templates/day.hbs"}}{{/each}}</div>
+    </section>
+    {{else}}
+    <section class="ncal-weeks">
+      <div class="ncal-weekdays">
+        {{#each ../weekdays}}<span data-tooltip-text="{{name}}">{{short}}</span>{{/each}}
+      </div>
+      <div class="ncal-days">
+        {{#each blanks}}<span class="ncal-blank"></span>{{/each}}
+        {{#each days}}{{> "modules/niks-calendar/templates/day.hbs"}}{{/each}}
+      </div>
+    </section>
+    {{/if}}
+    {{/each}}
+  </div>
+
+  <aside class="ncal-day-details">
+    <h4>{{details.title}}</h4>
+    <dl>
+      {{#if details.season}}<dt>{{localize "NCAL.Month.Season"}}</dt><dd>{{details.season}}</dd>{{/if}}
+      <dt>{{localize "NCAL.Month.Sunrise"}}</dt><dd>{{details.sunrise}}</dd>
+      <dt>{{localize "NCAL.Month.Sunset"}}</dt><dd>{{details.sunset}}</dd>
+    </dl>
+    {{#if details.weather}}
+    <div class="ncal-detail-weather">
+      <i class="{{details.weather.icon}}" inert></i>
+      <span>{{details.weather.text}}{{#if details.weather.changed}}<small>{{localize "NCAL.Weather.Changed"}}</small>{{/if}}</span>
+      {{#if isGM}}<button type="button" class="icon fa-solid fa-pen" data-action="changeWeather" data-tooltip="NCAL.Weather.Change" aria-label="{{localize "NCAL.Weather.Change"}}"></button>{{/if}}
+    </div>
+    {{#if details.weather.extreme}}<p class="hint">{{localize "NCAL.Weather.Extreme"}}</p>{{/if}}
+    {{/if}}
+    {{#if details.moons}}
+    <ul class="ncal-detail-moons">
+      {{#each details.moons}}<li>{{{icon}}}<span>{{name}}<small>{{phase}}</small></span></li>{{/each}}
+    </ul>
+    {{/if}}
+    <h5>{{localize "NCAL.Month.Events"}}</h5>
+    <ul class="ncal-detail-events">
+      {{#each details.events}}
+      <li data-uuid="{{uuid}}">
+        <i class="{{icon}}" style="color: {{color}}" inert></i>
+        <button type="button" class="ncal-link" data-action="openEvent" data-tooltip="NCAL.Event.Open">{{name}}<small>{{time}}{{#if hidden}} · {{localize "NCAL.Event.VisibleGM"}}{{/if}}</small></button>
+        {{#if ../isGM}}
+        <button type="button" class="icon fa-solid fa-pen" data-action="editEvent" data-tooltip="NCAL.Event.Edit" aria-label="{{localize "NCAL.Event.Edit"}}"></button>
+        <button type="button" class="icon fa-solid fa-trash" data-action="deleteEvent" data-tooltip="NCAL.Event.Delete" aria-label="{{localize "NCAL.Event.Delete"}}"></button>
+        {{/if}}
+      </li>
+      {{else}}
+      <li class="ncal-none">{{localize "NCAL.Month.NoEvents"}}</li>
+      {{/each}}
+    </ul>
+    {{#if isGM}}
+    <div class="ncal-detail-buttons">
+      <button type="button" data-action="newEvent"><i class="fa-solid fa-plus" inert></i> {{localize "NCAL.Month.NewEvent"}}</button>
+      {{#unless details.isToday}}
+      <button type="button" data-action="setDate"><i class="fa-solid fa-calendar-check" inert></i> {{localize "NCAL.Month.GoTo"}}</button>
+      {{/unless}}
+    </div>
+    {{/if}}
+  </aside>
+</div>

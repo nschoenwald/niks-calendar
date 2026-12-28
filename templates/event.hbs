@@ -1,0 +1,71 @@
+<section class="ncal-form scrollable">
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Name"}}</label>
+    <div class="form-fields"><input type="text" name="name" value="{{name}}" placeholder="{{localize "NCAL.Event.NamePlaceholder"}}" required></div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Start"}}</label>
+    <div class="form-fields">{{> "modules/niks-calendar/templates/date-fields.hbs"}}</div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.AllDay"}}</label>
+    <div class="form-fields"><input type="checkbox" name="allDay" {{checked isAllDay}}></div>
+  </div>
+  <div class="form-group" data-group="time">
+    <label>{{localize "NCAL.Event.Time"}}</label>
+    <div class="form-fields ncal-time-fields">
+      <input type="number" name="hour" value="{{hour}}" min="0" max="{{maxHour}}" step="1" aria-label="{{localize "NCAL.SetDate.Hour"}}">
+      <span>:</span>
+      <input type="number" name="minute" value="{{data.start.minute}}" min="0" max="{{maxMinute}}" step="1" aria-label="{{localize "NCAL.SetDate.Minute"}}">
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Days"}}</label>
+    <div class="form-fields"><input type="number" name="days" value="{{data.days}}" min="1" max="400" step="1"></div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Repeat"}}</label>
+    <div class="form-fields"><select name="repeat.unit">{{selectOptions units selected=data.repeat.unit localize=true}}</select></div>
+  </div>
+  <div class="form-group" data-group="every">
+    <label>{{localize "NCAL.Event.Every"}}</label>
+    <div class="form-fields"><input type="number" name="repeat.every" value="{{data.repeat.every}}" min="1" max="1000" step="1"></div>
+    <p class="hint">{{localize "NCAL.Event.EveryHint"}}</p>
+  </div>
+  <div class="form-group" data-group="moon">
+    <label>{{localize "NCAL.Event.MoonField"}}</label>
+    <div class="form-fields"><select name="repeat.moon">{{selectOptions moons selected=moon}}</select></div>
+  </div>
+  <div class="form-group" data-group="ends">
+    <label>{{localize "NCAL.Event.Ends"}}</label>
+    <div class="form-fields"><input type="checkbox" name="hasUntil" {{checked hasUntil}}></div>
+  </div>
+  <div class="form-group" data-group="until">
+    <label>{{localize "NCAL.Event.Until"}}</label>
+    <div class="form-fields">{{> "modules/niks-calendar/templates/date-fields.hbs" date=until}}</div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Visibility"}}</label>
+    <div class="form-fields"><select name="visibility">{{selectOptions visibilities selected=visibility localize=true}}</select></div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Remind"}}</label>
+    <div class="form-fields"><select name="remind">{{selectOptions reminders selected=data.remind localize=true}}</select></div>
+    <p class="hint">{{localize "NCAL.Event.RemindHint"}}</p>
+  </div>
+  <div class="form-group">
+    <label>{{localize "NCAL.Event.Color"}}</label>
+    <div class="form-fields"><color-picker name="color" value="{{color}}"></color-picker></div>
+  </div>
+  <div class="form-group ncal-icons">
+    <label>{{localize "NCAL.Event.Icon"}}</label>
+    <div class="form-fields">
+      {{#if otherIcon}}<label><input type="radio" name="icon" value="{{otherIcon}}" checked><i class="{{otherIcon}}"></i></label>{{/if}}
+      {{#each icons}}<label data-tooltip="{{label}}" aria-label="{{localize label}}"><input type="radio" name="icon" value="{{icon}}" {{checked selected}}><i class="{{icon}}"></i></label>{{/each}}
+    </div>
+  </div>
+  <div class="form-group stacked">
+    <label>{{localize "NCAL.Event.Text"}}</label>
+    {{{textEditor}}}
+  </div>
+</section>

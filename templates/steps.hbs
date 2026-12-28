@@ -1,0 +1,14 @@
+<section class="ncal-form">
+  <p class="hint">{{hint}}</p>
+  <ol class="ncal-step-list">
+    {{#each steps}}
+    <li class="ncal-step-row" data-index="{{@index}}">
+      <i class="fa-solid fa-grip-vertical ncal-handle" draggable="true"></i>
+      <input type="number" value="{{value}}" min="1" max="10000" step="1" required aria-label="{{localize "NCAL.Steps.Value"}}">
+      <select aria-label="{{localize "NCAL.Steps.Unit"}}">{{selectOptions ../units selected=unit localize=true}}</select>
+      <button type="button" class="icon fa-solid fa-trash" data-action="removeStep" data-tooltip="NCAL.Steps.Remove" aria-label="{{localize "NCAL.Steps.Remove"}}"></button>
+    </li>
+    {{/each}}
+  </ol>
+  <button type="button" data-action="addStep" {{disabled isFull}}><i class="fa-solid fa-plus" inert></i> {{localize "NCAL.Steps.Add"}}</button>
+</section>

@@ -1,0 +1,430 @@
+{
+  "NCAL": {
+    "Format": {
+      "DayMonth": "{day} {month}",
+      "DateYear": "{date} {year}",
+      "WeekdayDate": "{weekday}, {date}",
+      "DateTime": "{date}, {time}"
+    },
+    "Season": {
+      "Winter": "Winter",
+      "Spring": "Spring",
+      "Summer": "Summer",
+      "Autumn": "Autumn",
+      "LowSummer": "Low Summer",
+      "HighSummer": "High Summer",
+      "HighSun": "High Sun",
+      "SunDescending": "Sun Descending",
+      "SunAscending": "Sun Ascending"
+    },
+    "Moon": {
+      "Moon": "Moon"
+    },
+    "Phase": {
+      "Full": "Full moon",
+      "WaningGibbous": "Waning gibbous",
+      "LastQuarter": "Last quarter",
+      "WaningCrescent": "Waning crescent",
+      "New": "New moon",
+      "WaxingCrescent": "Waxing crescent",
+      "FirstQuarter": "First quarter",
+      "WaxingGibbous": "Waxing gibbous"
+    },
+    "PartOfDay": {
+      "Dawn": "Dawn",
+      "Morning": "Morning",
+      "Noon": "Noon",
+      "Afternoon": "Afternoon",
+      "LateAfternoon": "Late afternoon",
+      "Dusk": "Dusk",
+      "Evening": "Evening",
+      "Midnight": "Midnight",
+      "Night": "Night"
+    },
+    "Calendar": {
+      "gregorian": "Gregorian",
+      "simple": "Simple Fantasy Calendar",
+      "golarion": "Golarion: Absalom Reckoning (Pathfinder)",
+      "golarion-imperial": "Golarion: Imperial Calendar (Pathfinder, Tian Xia)",
+      "pact-standard": "Pact Standard (Starfinder)",
+      "greyhawk-classic": "Greyhawk, classic (364 days)",
+      "barovia": "Barovia (Ravenloft)",
+      "krynn": "Krynn (Dragonlance)",
+      "athas": "Athas (Dark Sun)",
+      "mystara": "Mystara",
+      "cerilia": "Cerilia (Birthright)"
+    },
+    "Simple": {
+      "Month1": "First Month",
+      "Month2": "Second Month",
+      "Month3": "Third Month",
+      "Month4": "Fourth Month",
+      "Month5": "Fifth Month",
+      "Month6": "Sixth Month",
+      "Month7": "Seventh Month",
+      "Month8": "Eighth Month",
+      "Month9": "Ninth Month",
+      "Month10": "Tenth Month",
+      "Month11": "Eleventh Month",
+      "Month12": "Twelfth Month",
+      "Day1": "Firstday",
+      "Day2": "Secondday",
+      "Day3": "Thirdday",
+      "Day4": "Fourthday",
+      "Day5": "Fifthday",
+      "Day6": "Sixthday",
+      "Day7": "Seventhday"
+    },
+    "Athas": {
+      "Day1": "Day 1",
+      "Day2": "Day 2",
+      "Day3": "Day 3",
+      "Day4": "Day 4",
+      "Day5": "Day 5",
+      "Day6": "Day 6",
+      "Day7": "Day 7",
+      "Day8": "Day 8",
+      "Day9": "Day 9",
+      "Day10": "Day 10",
+      "Day11": "Day 11",
+      "Day12": "Day 12",
+      "Day13": "Day 13",
+      "Day14": "Day 14",
+      "Day15": "Day 15"
+    },
+    "Unit": {
+      "minute": "Minutes",
+      "hour": "Hours",
+      "day": "Days",
+      "week": "Weeks",
+      "month": "Months",
+      "year": "Years"
+    },
+    "UnitShort": {
+      "minute": "{n}m",
+      "hour": "{n}h",
+      "day": "{n}d",
+      "week": "{n}w",
+      "month": "{n}mo",
+      "year": "{n}y"
+    },
+    "SunEvent": {
+      "dawn": "Dawn",
+      "noon": "Noon",
+      "dusk": "Dusk",
+      "midnight": "Midnight",
+      "event": "Next event"
+    },
+    "Climate": {
+      "temperate": "Temperate",
+      "coastal": "Coastal",
+      "continental": "Continental",
+      "arctic": "Arctic",
+      "desert": "Desert",
+      "tropical": "Tropical",
+      "none": "No weather"
+    },
+    "Weather": {
+      "Label": "Weather",
+      "clear": "Clear",
+      "cloudy": "Partly cloudy",
+      "overcast": "Overcast",
+      "fog": "Fog",
+      "rain": "Rain",
+      "storm": "Storm",
+      "snow": "Snow",
+      "blizzard": "Blizzard",
+      "heat": "Heat",
+      "WindLabel": "Wind",
+      "Wind": {
+        "none": "Calm",
+        "light": "Light wind",
+        "strong": "Strong wind"
+      },
+      "Extreme": "Extreme weather. Your rules may have something to say about it.",
+      "Change": "Change weather",
+      "ChangeTitle": "Weather: {date}",
+      "Type": "Weather",
+      "Temperature": "Temperature ({unit})",
+      "TemperatureHint": "Leave empty for a fitting one.",
+      "Days": "For how many days",
+      "Roll": "Roll again",
+      "Reset": "Undo changes",
+      "Changed": "Changed by the GM"
+    },
+    "Bar": {
+      "Label": "Calendar bar",
+      "Open": "Open calendar",
+      "Back": "Back",
+      "Forward": "Forward",
+      "ClockStart": "Start the clock",
+      "ClockStop": "Stop the clock",
+      "ClockHeld": "The clock waits (game paused or combat running)",
+      "TimeMenu": "Change time",
+      "MoveTop": "Move to top",
+      "MoveBottom": "Move to bottom",
+      "Hide": "Hide bar",
+      "Hidden": "The calendar bar is hidden. Show it again in the calendar window, in the settings or with {key}.",
+      "EditSteps": "Edit time buttons",
+      "TooltipBy": "{result}. With Shift: {other}",
+      "Today": "Today, {time}"
+    },
+    "Menu": {
+      "Back": "Back",
+      "Forward": "Forward",
+      "By": "By",
+      "ToNext": "To next full",
+      "ToThe": "To the next",
+      "Input": "Type a time",
+      "InputPlaceholder": "45m, 1d 4h, -2h, 18:30, >15m",
+      "InputHint": "An amount, a time of day, or > and an amount for the next full one.",
+      "Invalid": "Not understood",
+      "Go": "Go",
+      "SetDate": "Set date and time…",
+      "Undo": "Undo",
+      "UndoHint": "Back to {date}. Expired effects and recovered uses do not come back.",
+      "NoUndo": "Nothing to undo",
+      "NoEvent": "No event in the next year"
+    },
+    "Steps": {
+      "MenuHint": "Choose the time buttons on your calendar bar.",
+      "Title": "Time Buttons",
+      "Hint": "The buttons on your calendar bar, up to {max}. Drag to sort.",
+      "Add": "Add button",
+      "Remove": "Remove",
+      "Reset": "Default buttons",
+      "Value": "Amount",
+      "Unit": "Unit"
+    },
+    "SetDate": {
+      "Title": "Set Date and Time",
+      "Year": "Year",
+      "Month": "Month",
+      "Day": "Day",
+      "Hour": "Hour",
+      "Minute": "Minute",
+      "Mode": "What happens?",
+      "Pass": "Time passes",
+      "PassHint": "Recovery, reminders and everything else that depends on time happens.",
+      "Correct": "Only correct the date",
+      "CorrectHint": "No recovery and no reminders. Effects with a duration can still expire.",
+      "Submit": "Set"
+    },
+    "Setup": {
+      "Title": "Set Up Calendar",
+      "Menu": {
+        "Name": "Calendar and climate",
+        "Label": "Set Up Calendar",
+        "Hint": "Choose the calendar, the current date and the climate of your world. Import or export a calendar."
+      },
+      "Intro": "Choose a calendar and the current date. You can change both at any time.",
+      "Calendar": "Calendar",
+      "CalendarHint": "“From the system” keeps the calendar your game system uses.",
+      "FromSystem": "From the system",
+      "GroupGeneral": "General",
+      "GroupSettings": "Settings",
+      "GroupModules": "From modules",
+      "GroupOwn": "Own calendars",
+      "Date": "Current date and time",
+      "DateHint": "Changing the date here only corrects it: no recovery and no reminders.",
+      "Climate": "Climate",
+      "ClimateHint": "Choose a climate to turn on the weather. Scenes can have their own climate.",
+      "Import": "Import…",
+      "Export": "Export",
+      "Delete": "Delete calendar",
+      "DeleteConfirm": "Delete the calendar “{name}”? This cannot be undone.",
+      "Imported": "The calendar “{name}” was imported. Save to use it.",
+      "ImportHint": "Choose a JSON file with a calendar. A calendar of your own with the same name is replaced.",
+      "File": "File",
+      "Save": "Save",
+      "InUse": "The calendar in use cannot be deleted."
+    },
+    "Month": {
+      "Title": "Calendar",
+      "Previous": "Previous month",
+      "Next": "Next month",
+      "PreviousYear": "Previous year",
+      "NextYear": "Next year",
+      "Today": "Today",
+      "Sunrise": "Sunrise",
+      "Sunset": "Sunset",
+      "Moons": "Moons",
+      "Events": "Events",
+      "NoEvents": "No events",
+      "NewEvent": "New event",
+      "GoTo": "Set date to this day",
+      "ShowBar": "Show calendar bar",
+      "HideBar": "Hide calendar bar",
+      "MoreEvents": "{n} more",
+      "Season": "Season"
+    },
+    "Event": {
+      "Title": "Event",
+      "TitleNew": "New Event",
+      "Name": "Name",
+      "NamePlaceholder": "Name of the event",
+      "AllDay": "All day",
+      "Start": "Date",
+      "Time": "Time",
+      "Days": "Length in days",
+      "Repeat": "Repeat",
+      "Every": "Every",
+      "EveryHint": "1 = every time, 2 = every second time, and so on.",
+      "MoonField": "Moon",
+      "Ends": "Ends on a date",
+      "Until": "Last date",
+      "Unit": {
+        "none": "Once",
+        "day": "Daily",
+        "week": "Weekly",
+        "month": "Monthly",
+        "year": "Yearly",
+        "moon": "Every full moon"
+      },
+      "Visibility": "Visible to",
+      "VisibleGM": "GM only",
+      "VisiblePlayers": "Everyone",
+      "Remind": "Reminder in chat",
+      "RemindNone": "None",
+      "RemindGm": "To the GM",
+      "RemindPlayers": "To everyone",
+      "RemindHint": "Hidden events only remind the GM.",
+      "Color": "Color",
+      "Icon": "Icon",
+      "Text": "Description",
+      "Save": "Save",
+      "Edit": "Edit event",
+      "Open": "Open text",
+      "Delete": "Delete event",
+      "DeleteConfirm": "Delete “{name}” with its text? This cannot be undone.",
+      "Journal": "Calendar",
+      "Broken": "The event “{name}” has unreadable data and is not shown.",
+      "Icons": {
+        "calendar": "Calendar",
+        "star": "Star",
+        "festival": "Festival",
+        "battle": "Battle",
+        "crown": "Crown",
+        "religion": "Religion",
+        "birthday": "Birthday",
+        "death": "Death",
+        "travel": "Travel",
+        "trade": "Trade",
+        "quest": "Quest",
+        "magic": "Magic"
+      }
+    },
+    "Reminder": {
+      "Title": "Calendar",
+      "More": "and {n} more"
+    },
+    "Scene": {
+      "Legend": "Calendar",
+      "Darkness": "Darkness follows the time of day",
+      "DarknessHint": "Automatic: only in scenes with Global Illumination. A locked darkness level is never changed.",
+      "Weather": "Show weather as a scene effect",
+      "WeatherHint": "Automatic: only in scenes with Global Illumination. Needs “Weather on scenes” in the module settings.",
+      "Climate": "Climate",
+      "ClimateHint": "The weather in this scene.",
+      "Auto": "Automatic",
+      "Yes": "Yes",
+      "No": "No",
+      "WorldClimate": "As in the world"
+    },
+    "Settings": {
+      "DefaultDock": {
+        "Name": "Default position",
+        "Hint": "Where the bar is for everyone who has not moved it."
+      },
+      "PlayerView": {
+        "Name": "What players see",
+        "Hint": "How exactly players see the time."
+      },
+      "Daylight": {
+        "Name": "Sunrise and sunset",
+        "Hint": "By season, or always at a quarter and three quarters of the day (6:00 and 18:00)."
+      },
+      "Darkness": {
+        "Name": "Scenes get dark at night",
+        "Hint": "Changes the darkness level of scenes with Global Illumination. Each scene can decide for itself in its Environment tab."
+      },
+      "NightDarkness": {
+        "Name": "Darkness at night",
+        "Hint": "The darkness level in the middle of the night."
+      },
+      "Moonlight": {
+        "Name": "Moonlight",
+        "Hint": "Nights with a full moon are a little brighter."
+      },
+      "WeatherEffects": {
+        "Name": "Weather on scenes",
+        "Hint": "Shows rain, snow and fog with the scene effects of Foundry, in scenes with Global Illumination. The scene is drawn again when the effect changes."
+      },
+      "ClockSpeed": {
+        "Name": "Speed of the running clock",
+        "Hint": "How many seconds pass in the game for each real second. 1 is real time, 60 is one minute per second."
+      },
+      "BarVisible": {
+        "Name": "Show calendar bar"
+      },
+      "ShowMoons": {
+        "Name": "Show moons on the bar",
+        "Hint": "The calendar window always shows them."
+      },
+      "ShowClock": {
+        "Name": "Show start/stop button for the clock",
+        "Hint": "Only for GMs. While the clock is running, the button is always shown so that you can stop it."
+      },
+      "Opacity": {
+        "Name": "Opacity of the bar",
+        "Hint": "1 is fully visible. While you point at the bar, it is always fully visible."
+      },
+      "ClickMode": {
+        "Name": "Click on a time button",
+        "Hint": "Shift and click does the other one."
+      },
+      "CombatMode": {
+        "Name": "Bar during combat"
+      },
+      "TemperatureUnit": {
+        "Name": "Temperature unit"
+      },
+      "Choice": {
+        "Top": "Top",
+        "Bottom": "Bottom",
+        "Exact": "Exact time",
+        "Part": "Time of day",
+        "Date": "Date only",
+        "Seasonal": "By season",
+        "Fixed": "Always the same",
+        "By": "Advance by this amount",
+        "Next": "Advance to the next full",
+        "Small": "Smaller bar",
+        "HideBar": "Hide",
+        "Keep": "No change",
+        "Celsius": "Celsius",
+        "Fahrenheit": "Fahrenheit"
+      }
+    },
+    "Keys": {
+      "ToggleBar": "Show or hide calendar bar",
+      "OpenCalendar": "Open calendar",
+      "Forward": "Time forward (first button)",
+      "Back": "Time back (first button)"
+    },
+    "Errors": {
+      "Conflict": "Nik's Calendar is off, because {module} is active. Only one of them can run the calendar.",
+      "OnlyGM": "Only a GM can change the time.",
+      "NoMonths": "The calendar has no months.",
+      "NoWeekdays": "The calendar has no days of the week.",
+      "YearLength": "The months have {total} days together, but the year has {expected}.",
+      "MonthLength": "Every month needs a whole number of days.",
+      "MonthPosition": "A festival or moon names a month that does not exist.",
+      "UnknownCalendar": "The calendar “{id}” does not exist.",
+      "Fallback": "The chosen calendar cannot be used, the calendar of the system is shown instead. {error}",
+      "NoJSON": "The file is not valid JSON.",
+      "NoCalendar": "The file does not contain a calendar.",
+      "InvalidDate": "This date does not exist."
+    }
+  }
+}

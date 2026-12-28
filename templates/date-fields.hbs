@@ -1,0 +1,7 @@
+{{!-- Year, month and day. Context: date {name, years, year, months, day} --}}
+<div class="ncal-date-fields">
+  <input type="number" name="{{date.name}}.day" value="{{date.day}}" min="1" step="1" required aria-label="{{localize "NCAL.SetDate.Day"}}">
+  <select name="{{date.name}}.month" aria-label="{{localize "NCAL.SetDate.Month"}}">{{selectOptions date.months selected=date.month}}</select>
+  <input type="number" name="{{date.name}}.year" value="{{date.year}}" step="1" required aria-label="{{localize "NCAL.SetDate.Year"}}">
+  {{#if date.era}}<span class="ncal-era">{{date.era}}</span>{{/if}}
+</div>

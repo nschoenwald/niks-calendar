@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to Nik's Calendar are documented in this file.
+
+## [14.0.0] - 2026-12-28
+
+First release.
+
+### Added
+- **Calendar bar** with date, time, moons, weather and today's events. Drag it to the top or bottom of the screen, every user for themselves. Its opacity is a setting.
+- **Flexible time steps**: Advance by an amount (10:31 to 10:41) or to the next full one (10:31 to 10:40), forward and back, with your own buttons.
+- **Time menu**: To the next dawn, noon, dusk, midnight or event, to any typed time, to an exact date, and undo.
+- **Out of the way in combat**: The bar hides until combat is over, or gets smaller if you prefer.
+- **Running clock** that stops while the game is paused and during combat. Its button can be hidden.
+- **Calendar window** with months, moons, weather and events.
+- **Events** that can repeat, stay hidden from players, and send a reminder to chat.
+- **Weather** (off by default) for six climates, always the same for a day, and changeable by the GM.
+- **Dark nights** (off by default): Scenes with Global Illumination get dark at dusk and bright at dawn. Optional: rain, snow and fog on scenes.
+- **Calendars** for Golarion, Starfinder, Greyhawk, Ravenloft, Dragonlance, Dark Sun, Mystara and Birthright, plus a Gregorian and a simple fantasy calendar. With D&D 5e also the Forgotten Realms and Eberron. Your own calendars can be imported.
