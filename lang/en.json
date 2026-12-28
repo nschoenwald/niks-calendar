@@ -333,7 +333,7 @@
     },
     "Settings": {
       "DefaultDock": {
-        "Name": "Default position",
+        "Name": "Default position of the bar",
         "Hint": "Where the bar is for everyone who has not moved it."
       },
       "PlayerView": {
@@ -350,15 +350,15 @@
       },
       "NightDarkness": {
         "Name": "Darkness at night",
-        "Hint": "The darkness level in the middle of the night."
+        "Hint": "The darkness level in the middle of the night. Only used with \"Scenes get dark at night\"."
       },
       "Moonlight": {
-        "Name": "Moonlight",
-        "Hint": "Nights with a full moon are a little brighter."
+        "Name": "Brighter nights at full moon",
+        "Hint": "The fuller the moon, the brighter the night. Only used with \"Scenes get dark at night\"."
       },
       "WeatherEffects": {
         "Name": "Weather on scenes",
-        "Hint": "Shows rain, snow and fog with the scene effects of Foundry, in scenes with Global Illumination. The scene is drawn again when the effect changes."
+        "Hint": "Shows rain, snow and fog with the scene effects of Foundry, in scenes with Global Illumination. Needs a climate, which you choose under \"Calendar and climate\". The scene is drawn again when the effect changes."
       },
       "ClockSpeed": {
         "Name": "Speed of the running clock",
@@ -385,7 +385,7 @@
       },
       "ClickMode": {
         "Name": "Click on a time button",
-        "Hint": "An underlined button goes to the next full unit. Shift and click does the other one."
+        "Hint": "Only for GMs. An underlined button goes to the next full unit. Shift and click does the other one."
       },
       "CombatMode": {
         "Name": "Bar during combat"

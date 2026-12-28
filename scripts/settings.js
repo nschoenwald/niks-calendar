@@ -35,9 +35,12 @@ export function registerSettings(on) {
     icon: "fa-solid fa-forward-step", type: StepsApp, restricted: true
   });
 
-  // For everyone
+  // The settings window shows them in this order
+  // For everyone: time, scenes, bar
   register("playerView", "world", { type: String, default: "exact", choices: choices({ exact: "Exact", part: "Part", date: "Date" }), onChange: on.bar });
-  register("defaultDock", "world", { type: String, default: "top", choices: choices({ top: "Top", bottom: "Bottom" }), onChange: on.bar });
+  register("clockSpeed", "world", {
+    type: new foundry.data.fields.NumberField({ required: true, nullable: false, min: 1, max: 3600, integer: true, initial: 1 })
+  });
   register("daylight", "world", { type: String, default: "seasonal", choices: choices({ seasonal: "Seasonal", fixed: "Fixed" }), onChange: on.calendar });
   register("darkness", "world", { type: Boolean, default: false, onChange: on.scenes });
   register("nightDarkness", "world", {
@@ -46,22 +49,20 @@ export function registerSettings(on) {
   });
   register("moonlight", "world", { type: Boolean, default: false, onChange: on.scenes });
   register("weatherEffects", "world", { type: Boolean, default: false, onChange: on.scenes });
-  register("clockSpeed", "world", {
-    type: new foundry.data.fields.NumberField({ required: true, nullable: false, min: 1, max: 3600, integer: true, initial: 1 })
-  });
+  register("defaultDock", "world", { type: String, default: "top", choices: choices({ top: "Top", bottom: "Bottom" }), onChange: on.bar });
 
-  // For each user
+  // For each user: when the bar shows, how it looks, what is on it, controls for GMs
   register("barVisible", "user", { type: Boolean, default: true, onChange: on.bar });
+  register("combatMode", "user", { type: String, default: "hide", choices: choices({ small: "Small", hide: "HideBar", keep: "Keep" }), onChange: on.bar });
   register("hideWithoutPlayers", "user", { type: Boolean, default: false, onChange: on.bar });
-  register("showMoons", "user", { type: Boolean, default: true, onChange: on.bar });
-  register("showClock", "user", { type: Boolean, default: true, onChange: on.bar });
   register("opacity", "user", {
     type: new foundry.data.fields.NumberField({ required: true, nullable: false, min: .2, max: 1, step: .05, initial: 1 }),
     onChange: on.bar
   });
-  register("clickMode", "user", { type: String, default: "by", choices: choices({ by: "By", next: "Next" }), onChange: on.bar });
-  register("combatMode", "user", { type: String, default: "hide", choices: choices({ small: "Small", hide: "HideBar", keep: "Keep" }), onChange: on.bar });
+  register("showMoons", "user", { type: Boolean, default: true, onChange: on.bar });
   register("temperatureUnit", "user", { type: String, default: "c", choices: choices({ c: "Celsius", f: "Fahrenheit" }), onChange: on.bar });
+  register("showClock", "user", { type: Boolean, default: true, onChange: on.bar });
+  register("clickMode", "user", { type: String, default: "by", choices: choices({ by: "By", next: "Next" }), onChange: on.bar });
   hidden("dock", "user", { type: String, default: "", onChange: on.bar });
   hidden("steps", "user", { type: Array, default: DEFAULT_STEPS, onChange: on.bar });
 

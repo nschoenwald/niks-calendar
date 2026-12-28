@@ -333,7 +333,7 @@
     },
     "Settings": {
       "DefaultDock": {
-        "Name": "Standardposition",
+        "Name": "Standardposition der Leiste",
         "Hint": "Wo die Leiste bei allen ist, die sie nicht verschoben haben."
       },
       "PlayerView": {
@@ -350,15 +350,15 @@
       },
       "NightDarkness": {
         "Name": "Dunkelheit bei Nacht",
-        "Hint": "Die Dunkelheitsstufe mitten in der Nacht."
+        "Hint": "Die Dunkelheitsstufe mitten in der Nacht. Gilt nur mit „Szenen werden nachts dunkel“."
       },
       "Moonlight": {
-        "Name": "Mondlicht",
-        "Hint": "Nächte mit Vollmond sind etwas heller."
+        "Name": "Hellere Nächte bei Vollmond",
+        "Hint": "Je voller der Mond, desto heller die Nacht. Gilt nur mit „Szenen werden nachts dunkel“."
       },
       "WeatherEffects": {
         "Name": "Wetter auf Szenen",
-        "Hint": "Zeigt Regen, Schnee und Nebel mit den Szeneneffekten von Foundry, in Szenen mit globaler Beleuchtung. Beim Wechsel des Effekts wird die Szene neu gezeichnet."
+        "Hint": "Zeigt Regen, Schnee und Nebel mit den Szeneneffekten von Foundry, in Szenen mit globaler Beleuchtung. Braucht ein Klima, das du unter „Kalender und Klima“ auswählst. Beim Wechsel des Effekts wird die Szene neu gezeichnet."
       },
       "ClockSpeed": {
         "Name": "Geschwindigkeit der laufenden Uhr",
@@ -385,7 +385,7 @@
       },
       "ClickMode": {
         "Name": "Klick auf einen Zeitknopf",
-        "Hint": "Ein unterstrichener Knopf geht zur nächsten vollen Einheit. Umschalt und Klick macht das jeweils andere."
+        "Hint": "Nur für SL. Ein unterstrichener Knopf geht zur nächsten vollen Einheit. Umschalt und Klick macht das jeweils andere."
       },
       "CombatMode": {
         "Name": "Leiste im Kampf"

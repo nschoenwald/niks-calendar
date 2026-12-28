@@ -2,6 +2,11 @@
 
 All notable changes to Nik's Calendar are documented in this file.
 
+## [14.1.1] - 2026-12-28
+
+### Changed
+- **Settings** are in a clearer order, with related ones next to each other. Some names and hints now say more clearly what they do and what they need.
+
 ## [14.1.0] - 2026-12-28
 
 ### Added
