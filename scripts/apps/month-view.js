@@ -9,6 +9,7 @@ import { WEATHER_TYPES } from "../weather/climates.js";
 import { formatTemperature, getWeather } from "../weather/overrides.js";
 import { mod } from "../utils.js";
 import EventConfig, { deleteEvent } from "./event-config.js";
+import EventList from "./event-list.js";
 import CalendarHUD from "./hud.js";
 import { getBlocks, getFestivalName, getPages } from "./month-grid.js";
 import { moonIcon } from "./moon-icon.js";
@@ -50,6 +51,7 @@ export default class MonthView extends HandlebarsApplicationMixin(ApplicationV2)
       openEvent: MonthView.#onOpenEvent,
       deleteEvent: MonthView.#onDeleteEvent,
       changeWeather: MonthView.#onChangeWeather,
+      listEvents: () => EventList.open(),
       toggleBar: () => CalendarHUD.toggle()
     }
   };

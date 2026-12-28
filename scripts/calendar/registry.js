@@ -1,4 +1,5 @@
 import { MODULE_ID, SETTINGS, SYSTEM_CALENDAR, getSetting, setSetting } from "../constants.js";
+import { adapter } from "../systems/index.js";
 import { NiksCalendarMixin } from "./mixin.js";
 import extras from "./data/extras.js";
 import astramark from "./data/astramark.js";
@@ -121,6 +122,8 @@ export function createCalendar(source, Base = original.baseClass ?? CONFIG.time.
 function findCalendar(id) {
   const Base = original.baseClass;
   if ( id === SYSTEM_CALENDAR ) {
+    const own = adapter.getCalendar();
+    if ( own ) return { config: own, Base };
     // On dnd5e the setting tells which one it is, elsewhere it is Foundry's own Gregorian calendar.
     const isCore = original.config === foundry.data.SIMPLIFIED_GREGORIAN_CALENDAR_CONFIG;
     const systemId = CONFIG.DND5E?.calendar?.calendars?.find(c => c.config === original.config)?.value;
@@ -145,8 +148,8 @@ export function getCalendar(id = getSetting(SETTINGS.calendar)) {
   if ( !found ) throw new Error(_loc("NCAL.Errors.UnknownCalendar", { id }));
   const config = { ...found.config };
   if ( getSetting(SETTINGS.daylight) === "fixed" ) {
-    const half = (config.days?.hoursPerDay ?? 24) / 2;
-    config.daylight = { shortest: half, longest: half, winterSolstice: null };
+    const hours = config.days?.hoursPerDay ?? 24;
+    config.daylight = { shortest: hours / 2, longest: hours / 2, winterSolstice: null, ...(hours === 24 ? adapter.getSunTimes() : null) };
   }
   return createCalendar(config, found.Base);
 }
@@ -221,11 +224,14 @@ export function registerCalendar(id, config) {
   if ( getSetting(SETTINGS.calendar) === id ) applyCalendar();
 }
 
-/** Text of a JSON file with a calendar. */
-export function exportCalendar(id = getSetting(SETTINGS.calendar)) {
+/**
+ * The data of a calendar, to change and store it. Names from language files become plain text, otherwise nobody could
+ * read or edit them.
+ * @param {string} id
+ * @returns {object}
+ */
+export function copyCalendar(id) {
   const { config, Base } = findCalendar(id);
-  const calendar = createCalendar(config, Base).toObject();
-  // Names from language files wouldn't be readable or editable in the file.
   const readable = value => {
     if ( Array.isArray(value) ) return value.map(readable);
     if ( foundry.utils.getType(value) !== "Object" ) return value;
@@ -233,7 +239,31 @@ export function exportCalendar(id = getSetting(SETTINGS.calendar)) {
       key, ["name", "abbreviation"].includes(key) && v ? _loc(v) : readable(v)
     ]));
   };
-  return JSON.stringify({ type: FILE_TYPE, version: 1, calendar: readable(calendar) }, null, 2);
+  return readable(createCalendar(config, Base).toObject());
+}
+
+/** Text of a JSON file with a calendar. */
+export function exportCalendar(id = getSetting(SETTINGS.calendar)) {
+  // Where the time starts only matters in this world.
+  const { epoch, ...calendar } = copyCalendar(id);
+  return JSON.stringify({ type: FILE_TYPE, version: 1, calendar }, null, 2);
+}
+
+/**
+ * Store a calendar in the world.
+ * @param {object} source
+ * @param {string} [id]         The own calendar to change, otherwise a new one
+ * @returns {Promise<string>}   The id of the calendar
+ */
+export async function saveCalendar(source, id = `own-${foundry.utils.randomID(8)}`) {
+  const calendar = createCalendar(source).toObject();
+  const custom = foundry.utils.deepClone(getSetting(SETTINGS.customCalendars));
+  if ( Object.keys(custom).some(key => (key !== id) && (custom[key].name === calendar.name)) ) {
+    throw new Error(_loc("NCAL.Errors.NameTaken", { name: calendar.name }));
+  }
+  custom[id] = calendar;
+  await setSetting(SETTINGS.customCalendars, custom);
+  return id;
 }
 
 /**
@@ -250,14 +280,9 @@ export async function importCalendar(text) {
   }
   const source = data?.type === FILE_TYPE ? data.calendar : data;
   if ( !source?.name || !source.months || !source.days ) throw new Error(_loc("NCAL.Errors.NoCalendar"));
-  const calendar = createCalendar(source).toObject();
-  const custom = foundry.utils.deepClone(getSetting(SETTINGS.customCalendars));
   // A file with the name of an own calendar replaces it.
-  const id = Object.keys(custom).find(key => custom[key].name === calendar.name)
-    ?? `own-${foundry.utils.randomID(8)}`;
-  custom[id] = calendar;
-  await setSetting(SETTINGS.customCalendars, custom);
-  return id;
+  const custom = getSetting(SETTINGS.customCalendars);
+  return saveCalendar(source, Object.keys(custom).find(key => custom[key].name === source.name));
 }
 
 export async function deleteCalendar(id) {

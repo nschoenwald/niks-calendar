@@ -3,17 +3,18 @@ import { FLAGS, MODULE_ID, SETTINGS, getSetting } from "../constants.js";
 import { getDarkness } from "../calendar/daylight.js";
 import { dayNumber } from "../calendar/dates.js";
 import { CLIMATES, NO_CLIMATE, WEATHER_TYPES } from "../weather/climates.js";
+import { adapter } from "../systems/index.js";
 import { getWeather } from "../weather/overrides.js";
 
 /** Smaller differences aren't visible and not worth an update for everyone. */
 const MIN_CHANGE = .02;
 const ANIMATION_MS = 3000;
 
-/** Yes and No decide, otherwise scenes with Global Illumination count as outdoors. */
+/** Yes and No decide, otherwise it depends on whether the scene is outdoors, usually by its Global Illumination. */
 function follows(scene, flag) {
   const choice = scene.getFlag(MODULE_ID, flag);
   if ( choice === "yes" ) return true;
-  return (choice !== "no") && scene.environment.globalLight.enabled;
+  return (choice !== "no") && adapter.isOutdoors(scene);
 }
 
 /** The climate of a scene, or the world's. */
@@ -32,6 +33,10 @@ export function getSceneDarkness(scene) {
 
 function getDarknessChange(scene, isVisible) {
   const previous = scene.getFlag(MODULE_ID, FLAGS.previousDarkness);
+  if ( adapter.controlsDarkness(scene) ) {
+    // The system writes the level now, so there is nothing to give back.
+    return previous === undefined ? null : { [`flags.${MODULE_ID}.${FLAGS.previousDarkness}`]: _del };
+  }
   const current = scene.environment.darknessLevel;
   const level = getSceneDarkness(scene);
   if ( level === null ) {

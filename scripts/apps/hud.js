@@ -10,6 +10,7 @@ import { getClimate } from "../scene/apply.js";
 import { WEATHER_TYPES } from "../weather/climates.js";
 import { formatTemperature, getWeather } from "../weather/overrides.js";
 import HudDock from "./hud-dock.js";
+import EventList from "./event-list.js";
 import MonthView from "./month-view.js";
 import { moonIcon } from "./moon-icon.js";
 import SetDateApp from "./set-date.js";
@@ -394,6 +395,7 @@ export default class CalendarHUD extends HandlebarsApplicationMixin(ApplicationV
     const isGM = game.user.isGM;
     return [
       { label: "NCAL.Bar.Open", icon: "fa-solid fa-calendar-days", onClick: () => MonthView.open() },
+      { label: "NCAL.List.Open", icon: "fa-solid fa-list", onClick: () => EventList.open() },
       { label: "NCAL.Bar.MoveTop", icon: "fa-solid fa-arrow-up", visible: () => this.#dock.position === "bottom",
         onClick: () => this.#dock.move("top") },
       { label: "NCAL.Bar.MoveBottom", icon: "fa-solid fa-arrow-down", visible: () => this.#dock.position === "top",

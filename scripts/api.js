@@ -6,6 +6,7 @@ import { getAllEvents, getEvents, saveEvent } from "./events/store.js";
 import { changeTime } from "./time/change.js";
 import { SUN_EVENTS, parseInput, toSunEvent } from "./time/steps.js";
 import { getWeather, setWeather } from "./weather/overrides.js";
+import EventList from "./apps/event-list.js";
 import MonthView from "./apps/month-view.js";
 
 /** @typedef {{year: number, month: number, day: number}} CalendarDate  The visible year, month and day from 1 */
@@ -64,6 +65,9 @@ export const api = {
 
   /** Open the month view. */
   openCalendar: date => MonthView.open(date ? toDay(date) : undefined),
+
+  /** Open the list of all events. */
+  openEvents: () => EventList.open(),
 
   /** Key of this module's data in the options of the `updateWorldTime` hook. `correct` is true for corrected dates. */
   TIME_OPTIONS

@@ -29,11 +29,14 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
         }),
         color: new fields.ColorField({ required: true, nullable: false, initial: "#e8e8e8" })
       })),
-      /** Hours of daylight. Empty values mean a third and two thirds of the day. */
+      /** Hours of daylight. Empty values mean a third and two thirds of the day. Sunrise and sunset are decimal hours
+       * and make every day the same. */
       daylight: new fields.SchemaField({
         shortest: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 }),
         longest: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 }),
-        winterSolstice: new fields.NumberField({ required: true, nullable: true, initial: null, integer: true, min: 1 })
+        winterSolstice: new fields.NumberField({ required: true, nullable: true, initial: null, integer: true, min: 1 }),
+        sunrise: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 }),
+        sunset: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 })
       }),
       /** Positions of entries in the month list that are festivals, not months. */
       festivalMonths: new fields.ArrayField(position()),
@@ -49,7 +52,11 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
       numberedWeekdays: new fields.BooleanField(),
       /** core: Foundry's rule. always: the interval also applies before year zero. gregorian: with the 100/400 rule.
        * islamic: 11 in 30 years. */
-      leapRule: new fields.StringField({ required: true, choices: ["core", "always", "gregorian", "islamic"], initial: "core" })
+      leapRule: new fields.StringField({ required: true, choices: ["core", "always", "gregorian", "islamic"], initial: "core" }),
+      /** Added to the visible year to get the one the Gregorian rule is about. */
+      leapShift: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+      /** Seconds from the start of year zero to world time 0, for worlds that begin in the middle of a year. */
+      epoch: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 })
     };
   }
 
@@ -66,7 +73,7 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
   isLeapYear(year) {
     if ( !this.years.leapYear || (this.leapRule === "core") ) return super.isLeapYear(year);
     if ( this.leapRule === "gregorian" ) {
-      year += this.years.yearZero;
+      year += this.years.yearZero + this.leapShift;
       return !(year % 4) && (!!(year % 100) || !(year % 400));
     }
     if ( this.leapRule === "islamic" ) return mod((11 * (year + this.years.yearZero)) + 14, 30) < 11;
@@ -78,7 +85,7 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
   countLeapYears(year) {
     if ( !this.years.leapYear || (this.leapRule === "core") ) return super.countLeapYears(year);
     if ( this.leapRule === "gregorian" ) {
-      const { yearZero } = this.years;
+      const yearZero = this.years.yearZero + this.leapShift;
       return NiksCalendar.#countGregorian(year + yearZero) - NiksCalendar.#countGregorian(yearZero);
     }
     if ( this.leapRule === "islamic" ) {
@@ -106,7 +113,7 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
 
   /** @override */
   timeToComponents(time = 0) {
-    const components = super.timeToComponents(time);
+    const components = super.timeToComponents(time + this.epoch);
     const length = this.days.values.length;
     // Foundry returns a negative weekday for times before zero.
     components.dayOfWeek = mod(components.dayOfWeek, length);
@@ -119,6 +126,31 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
     }
     components.season = this.#findSeason(components);
     return components;
+  }
+
+  /*
+   * Foundry uses the same two methods for dates and for durations. Here, components become time without the epoch, so
+   * that durations stay what they are. The methods that mix both have to take care of it.
+   */
+
+  /** @override */
+  add(startTime, deltaTime) {
+    if ( typeof startTime === "object" ) startTime = this.componentsToTime(startTime) - this.epoch;
+    return super.add(startTime, deltaTime);
+  }
+
+  /** @override */
+  difference(endTime, startTime) {
+    if ( typeof endTime === "object" ) endTime = this.componentsToTime(endTime) - this.epoch;
+    if ( startTime && (typeof startTime === "object") ) startTime = this.componentsToTime(startTime) - this.epoch;
+    // The result is a duration, which timeToComponents() would take for a date.
+    return super.difference(endTime - this.epoch, startTime);
+  }
+
+  /** @override */
+  format(time, formatter, options) {
+    if ( (typeof time === "number") && ["ago", "duration"].includes(formatter) ) time -= this.epoch;
+    return super.format(time, formatter, options);
   }
 
   /**
@@ -152,13 +184,19 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
     return clamp(half * 2, 0, hoursPerDay);
   }
 
+  get #hasFixedSun() {
+    return (this.daylight.sunrise !== null) && (this.daylight.sunset !== null);
+  }
+
   /** @override */
   sunrise(time) {
+    if ( this.#hasFixedSun ) return this.daylight.sunrise;
     return (this.days.hoursPerDay - this.#dayLength(time)) / 2;
   }
 
   /** @override */
   sunset(time) {
+    if ( this.#hasFixedSun ) return this.daylight.sunset;
     return (this.days.hoursPerDay + this.#dayLength(time)) / 2;
   }
 };

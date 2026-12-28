@@ -2,6 +2,17 @@
 
 All notable changes to Nik's Calendar are documented in this file.
 
+## [14.3.0] - 2026-12-28
+
+### Added
+- **List of events with search**: All your events in one window, sorted by when they happen next. Search by name or description. You find it in the calendar window, in the right-click menu of the bar, and as a keyboard shortcut.
+- **Duplicate and rename a calendar**: In **Set Up Calendar**, make a copy of any calendar and give the months, days of the week, festivals, moons and seasons your own names. No more files to edit for that.
+- **Pathfinder 2e and Starfinder 2e**: With the calendar **From the system**, dates and times are now the same as in the World Clock of the system, including its date theme.
+
+### Changed
+- **Pathfinder 2e and Starfinder 2e**: If your world uses the calendar **From the system**, its date changes to the one of the World Clock. Events you already have keep their old dates and may need a look.
+- Scenes whose darkness follows the World Clock of Pathfinder or Starfinder are no longer changed by this module as well.
+
 ## [14.2.0] - 2026-12-28
 
 ### Added

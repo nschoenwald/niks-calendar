@@ -4,11 +4,13 @@
     <label>{{localize "NCAL.Setup.Calendar"}}</label>
     <div class="form-fields">
       <select name="calendar">{{selectOptions calendars selected=calendar}}</select>
-      {{#if isOwn}}<button type="button" class="icon fa-solid fa-trash" data-action="deleteCalendar" data-tooltip="NCAL.Setup.Delete" aria-label="{{localize "NCAL.Setup.Delete"}}"></button>{{/if}}
+      {{#if isOwn}}<button type="button" class="icon fa-solid fa-pen" data-action="renameCalendar" data-tooltip="NCAL.Names.Title" aria-label="{{localize "NCAL.Names.Title"}}"></button>
+      <button type="button" class="icon fa-solid fa-trash" data-action="deleteCalendar" data-tooltip="NCAL.Setup.Delete" aria-label="{{localize "NCAL.Setup.Delete"}}"></button>{{/if}}
     </div>
     <p class="hint">{{localize "NCAL.Setup.CalendarHint"}}</p>
   </div>
   <div class="ncal-file-buttons">
+    <button type="button" data-action="copyCalendar" data-tooltip="NCAL.Names.TitleCopy"><i class="fa-solid fa-copy" inert></i> {{localize "NCAL.Setup.Copy"}}</button>
     <button type="button" data-action="importCalendar"><i class="fa-solid fa-file-import" inert></i> {{localize "NCAL.Setup.Import"}}</button>
     <button type="button" data-action="exportCalendar"><i class="fa-solid fa-file-export" inert></i> {{localize "NCAL.Setup.Export"}}</button>
   </div>

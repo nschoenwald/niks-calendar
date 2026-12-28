@@ -226,7 +226,7 @@
       "Menu": {
         "Name": "Calendar and climate",
         "Label": "Set Up Calendar",
-        "Hint": "Choose the calendar, the current date and the climate of your world. Import or export a calendar."
+        "Hint": "Choose the calendar, the current date and the climate of your world. Duplicate, rename, import or export a calendar."
       },
       "Intro": "Choose a calendar and the current date. You can change both at any time.",
       "Calendar": "Calendar",
@@ -248,7 +248,20 @@
       "ImportHint": "Choose a JSON file with a calendar. A calendar of your own with the same name is replaced.",
       "File": "File",
       "Save": "Save",
-      "InUse": "The calendar in use cannot be deleted."
+      "InUse": "The calendar in use cannot be deleted.",
+      "Copy": "Duplicate…"
+    },
+    "Names": {
+      "Title": "Rename calendar",
+      "TitleCopy": "Duplicate and rename calendar",
+      "CopyName": "{name} (copy)",
+      "Hint": "Change the names as you like. To change the length of months or weeks, export the calendar, change the file and import it.",
+      "Era": "After the year",
+      "EraHint": "For example DR or AC. Can be empty.",
+      "Months": "Months",
+      "Weekdays": "Days of the week",
+      "Festivals": "Festivals",
+      "Seasons": "Seasons"
     },
     "Month": {
       "Title": "Calendar",
@@ -325,6 +338,22 @@
         "magic": "Magic"
       }
     },
+    "List": {
+      "Title": "Events",
+      "Open": "List of events",
+      "Search": "Search name and description",
+      "ShowDay": "Show in calendar",
+      "Upcoming": "Now and next",
+      "Past": "Past",
+      "NotFound": "No event fits your search.",
+      "Every": {
+        "day": "Every {n} days",
+        "week": "Every {n} weeks",
+        "month": "Every {n} months",
+        "year": "Every {n} years",
+        "moon": "Every {n} full moons"
+      }
+    },
     "Reminder": {
       "Title": "Calendar",
       "More": "and {n} more"
@@ -353,7 +382,7 @@
       },
       "Daylight": {
         "Name": "Sunrise and sunset",
-        "Hint": "By season, or always at a quarter and three quarters of the day (6:00 and 18:00)."
+        "Hint": "By season, or always the same (6:00 and 18:00, in Pathfinder and Starfinder 2e the times of the World Clock)."
       },
       "Darkness": {
         "Name": "Scenes get dark at night",
@@ -425,7 +454,8 @@
       "ToggleBar": "Show or hide calendar bar",
       "OpenCalendar": "Open calendar",
       "Forward": "Time forward (first button)",
-      "Back": "Time back (first button)"
+      "Back": "Time back (first button)",
+      "OpenEvents": "Open list of events"
     },
     "Errors": {
       "Conflict": "Nik's Calendar is off, because {module} is active. Only one of them can run the calendar.",
@@ -439,7 +469,8 @@
       "Fallback": "The chosen calendar cannot be used, the calendar of the system is shown instead. {error}",
       "NoJSON": "The file is not valid JSON.",
       "NoCalendar": "The file does not contain a calendar.",
-      "InvalidDate": "This date does not exist."
+      "InvalidDate": "This date does not exist.",
+      "NameTaken": "There already is a calendar with the name “{name}”."
     }
   }
 }

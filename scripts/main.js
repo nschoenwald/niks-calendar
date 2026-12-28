@@ -1,6 +1,7 @@
 /** Entry point: connects hooks with the parts that do the work. */
 import { CONFLICTING_MODULES, MODULE_ID, SETTINGS, TIME_OPTIONS, getSetting, setSetting } from "./constants.js";
 import { api } from "./api.js";
+import EventList from "./apps/event-list.js";
 import CalendarHUD from "./apps/hud.js";
 import MonthView from "./apps/month-view.js";
 import SetupApp from "./apps/setup.js";
@@ -10,15 +11,12 @@ import { clearEventCache } from "./events/store.js";
 import { onPreCreateScene, updateScenes } from "./scene/apply.js";
 import { onRenderSceneConfig } from "./scene/scene-config.js";
 import { registerSettings } from "./settings.js";
-import SystemAdapter from "./systems/base.js";
-import Dnd5eAdapter from "./systems/dnd5e.js";
+import { adapter, chooseAdapter } from "./systems/index.js";
 import { recordChange } from "./time/change.js";
 import { updateClock } from "./time/clock.js";
 import { getCrossings } from "./time/crossings.js";
 import { getWeather } from "./weather/overrides.js";
 import { dayNumber } from "./calendar/dates.js";
-
-let adapter = null;
 
 const getConflict = () => CONFLICTING_MODULES.map(id => game.modules.get(id)).find(module => module?.active);
 
@@ -42,10 +40,10 @@ Hooks.once("init", () => {
     }
   });
   registerKeybindings();
+  chooseAdapter();
   captureSystemCalendar();
   applyCalendar();
-  adapter = game.system.id === "dnd5e" ? new Dnd5eAdapter() : new SystemAdapter();
-  adapter.init();
+  adapter.init({ calendar: onCalendarChange });
 
   game.modules.get(MODULE_ID).api = api;
   globalThis.NiksCalendar = api;
@@ -101,6 +99,7 @@ function onUpdateWorldTime(worldTime, delta, options) {
   recordChange(worldTime, delta, options);
   CalendarHUD.instance?.refresh();
   MonthView.onTimeChange();
+  EventList.onTimeChange();
   updateScenes();
   if ( !correct && (delta > 0) ) announce(from, worldTime, crossings);
 }
@@ -128,6 +127,7 @@ function onCalendarChange() {
   if ( !game.ready ) return;
   CalendarHUD.update();
   MonthView.update({ reset: true });
+  EventList.update();
   updateScenes();
 }
 
@@ -141,6 +141,7 @@ function onJournalChange() {
   clearEventCache();
   CalendarHUD.instance?.refresh();
   MonthView.update();
+  EventList.update();
 }
 
 function onCombatChange() {
@@ -176,6 +177,7 @@ function registerKeybindings() {
   });
   register("toggleBar", "ToggleBar", () => CalendarHUD.toggle());
   register("openCalendar", "OpenCalendar", () => MonthView.open());
+  register("openEvents", "OpenEvents", () => EventList.open());
   register("forward", "Forward", () => CalendarHUD.pressFirst(1), { restricted: true });
   register("back", "Back", () => CalendarHUD.pressFirst(-1), { restricted: true });
 }

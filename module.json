@@ -7,7 +7,7 @@
   "download": "https://github.com/nschoenwald/niks-calendar/releases/latest/download/module.zip",
   "bugs": "https://github.com/nschoenwald/niks-calendar/issues",
   "changelog": "https://github.com/nschoenwald/niks-calendar/blob/main/CHANGELOG.md",
-  "version": "14.2.0",
+  "version": "14.3.0",
   "compatibility": {
     "minimum": "14.371",
     "verified": "14.371",

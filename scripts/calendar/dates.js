@@ -1,5 +1,6 @@
 /**
- * Pure date helpers for a calendar. A "day number" counts the days since world time 0 and is negative before it.
+ * Pure date helpers for a calendar. A "day number" counts the days since the start of year zero and is negative before
+ * it. That is world time 0, unless the calendar has an `epoch`.
  * Months and days that people see or that are stored count from 1, the ones in Foundry's components from 0.
  */
 import { clamp, mod, pad } from "../utils.js";
@@ -10,12 +11,15 @@ export function secondsPerDay({ days }) {
 
 export const secondsPerHour = ({ days }) => days.minutesPerHour * days.secondsPerMinute;
 
-export const dayNumber = (calendar, time) => Math.floor(time / secondsPerDay(calendar));
+/** Seconds since the start of year zero. */
+const sinceYearZero = (calendar, time) => time + (calendar.epoch ?? 0);
 
-export const dayStart = (calendar, day) => day * secondsPerDay(calendar);
+export const dayNumber = (calendar, time) => Math.floor(sinceYearZero(calendar, time) / secondsPerDay(calendar));
+
+export const dayStart = (calendar, day) => (day * secondsPerDay(calendar)) - (calendar.epoch ?? 0);
 
 /** Seconds since midnight. */
-export const secondOfDay = (calendar, time) => mod(time, secondsPerDay(calendar));
+export const secondOfDay = (calendar, time) => mod(sinceYearZero(calendar, time), secondsPerDay(calendar));
 
 /** Seconds since midnight as decimal hours. */
 export const hourOfDay = (calendar, time) => secondOfDay(calendar, time) / secondsPerHour(calendar);
@@ -73,7 +77,8 @@ export function dateToTime(calendar, { year, month = 1, day = 1, hour = 0, minut
   const index = clamp(month - 1, 0, calendar.months.values.length - 1);
   let dayOfYear = clamp(day, 1, Math.max(1, monthLength(calendar, index, leapYear))) - 1;
   for ( let i = 0; i < index; i++ ) dayOfYear += monthLength(calendar, i, leapYear);
-  return calendar.componentsToTime({ year: relativeYear, day: dayOfYear, hour: hour ?? 0, minute: minute ?? 0, second });
+  return calendar.componentsToTime({ year: relativeYear, day: dayOfYear, hour: hour ?? 0, minute: minute ?? 0, second })
+    - (calendar.epoch ?? 0);
 }
 
 /** The opposite of {@link dateToTime}. */

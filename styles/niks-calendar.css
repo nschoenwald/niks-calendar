@@ -814,6 +814,99 @@ body.crlngn-ui.crlngn-scene-nav #niks-calendar-hud[data-dock="top"] {
   margin-top: 0.75rem;
 }
 
+/* List of events */
+.ncal-events .window-content {
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.ncal-event-search {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
+.ncal-event-search input {
+  flex: 1;
+  min-width: 0;
+}
+
+.ncal-event-search button {
+  flex: none;
+  width: auto;
+}
+
+.ncal-event-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ncal-events [hidden] {
+  display: none !important;
+}
+
+.ncal-event-group h4 {
+  margin: 0.5rem 0 0.25rem;
+  border: none;
+}
+
+.ncal-event-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ncal-event-group li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgb(from currentcolor r g b / 0.15);
+}
+
+.ncal-event-group li > i {
+  flex: none;
+  width: 1.25rem;
+  text-align: center;
+}
+
+.ncal-event-group li button.icon {
+  flex: none;
+}
+
+.ncal-event-group small {
+  display: block;
+  color: var(--color-form-hint, inherit);
+}
+
+/* Names of a calendar */
+.ncal-name-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ncal-name-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.ncal-name-list input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.ncal-name-list color-picker {
+  flex: 0 0 6.5rem;
+}
+
 /* ---------------------------------------- */
 /*  Chat                                    */
 /* ---------------------------------------- */

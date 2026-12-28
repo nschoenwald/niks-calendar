@@ -226,7 +226,7 @@
       "Menu": {
         "Name": "Kalender und Klima",
         "Label": "Kalender einrichten",
-        "Hint": "Wähle Kalender, aktuelles Datum und Klima deiner Welt. Kalender importieren oder exportieren."
+        "Hint": "Wähle Kalender, aktuelles Datum und Klima deiner Welt. Kalender duplizieren, umbenennen, importieren oder exportieren."
       },
       "Intro": "Wähle einen Kalender und das aktuelle Datum. Beides kannst du jederzeit ändern.",
       "Calendar": "Kalender",
@@ -248,7 +248,20 @@
       "ImportHint": "Wähle eine JSON-Datei mit einem Kalender. Ein eigener Kalender mit demselben Namen wird ersetzt.",
       "File": "Datei",
       "Save": "Speichern",
-      "InUse": "Der verwendete Kalender kann nicht gelöscht werden."
+      "InUse": "Der verwendete Kalender kann nicht gelöscht werden.",
+      "Copy": "Duplizieren…"
+    },
+    "Names": {
+      "Title": "Kalender umbenennen",
+      "TitleCopy": "Kalender duplizieren und umbenennen",
+      "CopyName": "{name} (Kopie)",
+      "Hint": "Ändere die Namen, wie du möchtest. Um die Länge von Monaten oder Wochen zu ändern, exportiere den Kalender, ändere die Datei und importiere sie.",
+      "Era": "Nach der Jahreszahl",
+      "EraHint": "Zum Beispiel DR oder AC. Kann leer bleiben.",
+      "Months": "Monate",
+      "Weekdays": "Wochentage",
+      "Festivals": "Feste",
+      "Seasons": "Jahreszeiten"
     },
     "Month": {
       "Title": "Kalender",
@@ -325,6 +338,22 @@
         "magic": "Magie"
       }
     },
+    "List": {
+      "Title": "Termine",
+      "Open": "Liste der Termine",
+      "Search": "Name und Beschreibung durchsuchen",
+      "ShowDay": "Im Kalender zeigen",
+      "Upcoming": "Jetzt und demnächst",
+      "Past": "Vergangen",
+      "NotFound": "Kein Termin passt zu deiner Suche.",
+      "Every": {
+        "day": "Alle {n} Tage",
+        "week": "Alle {n} Wochen",
+        "month": "Alle {n} Monate",
+        "year": "Alle {n} Jahre",
+        "moon": "Alle {n} Vollmonde"
+      }
+    },
     "Reminder": {
       "Title": "Kalender",
       "More": "und {n} weitere"
@@ -353,7 +382,7 @@
       },
       "Daylight": {
         "Name": "Sonnenauf- und -untergang",
-        "Hint": "Nach Jahreszeit, oder immer bei einem Viertel und drei Vierteln des Tages (6:00 und 18:00 Uhr)."
+        "Hint": "Nach Jahreszeit, oder immer gleich (6:00 und 18:00 Uhr, in Pathfinder und Starfinder 2e die Zeiten der Weltuhr des Systems)."
       },
       "Darkness": {
         "Name": "Szenen werden nachts dunkel",
@@ -425,7 +454,8 @@
       "ToggleBar": "Kalenderleiste ein- oder ausblenden",
       "OpenCalendar": "Kalender öffnen",
       "Forward": "Zeit vor (erster Knopf)",
-      "Back": "Zeit zurück (erster Knopf)"
+      "Back": "Zeit zurück (erster Knopf)",
+      "OpenEvents": "Liste der Termine öffnen"
     },
     "Errors": {
       "Conflict": "Nik's Calendar ist aus, weil {module} aktiv ist. Nur eines von beiden kann den Kalender führen.",
@@ -439,7 +469,8 @@
       "Fallback": "Der gewählte Kalender kann nicht verwendet werden, stattdessen gilt der Kalender des Systems. {error}",
       "NoJSON": "Die Datei ist kein gültiges JSON.",
       "NoCalendar": "Die Datei enthält keinen Kalender.",
-      "InvalidDate": "Dieses Datum gibt es nicht."
+      "InvalidDate": "Dieses Datum gibt es nicht.",
+      "NameTaken": "Es gibt schon einen Kalender mit dem Namen „{name}“."
     }
   }
 }

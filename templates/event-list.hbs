@@ -1,0 +1,22 @@
+<div class="ncal-event-list scrollable">
+  {{#each groups}}
+  <section class="ncal-event-group">
+    <h4>{{localize label}}</h4>
+    <ul>
+      {{#each events}}
+      <li data-uuid="{{uuid}}" data-day="{{day}}"{{#if hidden}} class="hidden-event"{{/if}}>
+        <i class="{{icon}}" style="color: {{color}}" inert></i>
+        <button type="button" class="ncal-link" data-action="showDay" data-tooltip="NCAL.List.ShowDay">{{name}}<small>{{details}}</small></button>
+        <button type="button" class="icon fa-solid fa-book-open" data-action="openEvent" data-tooltip="NCAL.Event.Open" aria-label="{{localize "NCAL.Event.Open"}}"></button>
+        {{#if @root.isGM}}
+        <button type="button" class="icon fa-solid fa-pen" data-action="editEvent" data-tooltip="NCAL.Event.Edit" aria-label="{{localize "NCAL.Event.Edit"}}"></button>
+        <button type="button" class="icon fa-solid fa-trash" data-action="deleteEvent" data-tooltip="NCAL.Event.Delete" aria-label="{{localize "NCAL.Event.Delete"}}"></button>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/each}}
+  <p class="ncal-none ncal-not-found" hidden>{{localize "NCAL.List.NotFound"}}</p>
+  {{#if isEmpty}}<p class="ncal-none">{{localize "NCAL.Month.NoEvents"}}</p>{{/if}}
+</div>
