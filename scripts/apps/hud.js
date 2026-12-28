@@ -128,7 +128,7 @@ export default class CalendarHUD extends HandlebarsApplicationMixin(ApplicationV
         this.closeMenu();
       }
     });
-    this.refreshCombat();
+    this.refreshVisibility();
     this.refresh();
   }
 
@@ -252,7 +252,7 @@ export default class CalendarHUD extends HandlebarsApplicationMixin(ApplicationV
         continue;
       }
       const target = this.#getTarget(button, isNext);
-      button.textContent = isNext ? shortTarget(calendar, target, step) : `${sign}${stepLabel(step)}`;
+      button.textContent = `${sign}${stepLabel(step)}`;
       button.classList.toggle("next", isNext);
       button.dataset.tooltipText = _loc("NCAL.Bar.TooltipBy", {
         result: describe(target), other: describe(this.#getTarget(button, !isNext))
@@ -281,12 +281,13 @@ export default class CalendarHUD extends HandlebarsApplicationMixin(ApplicationV
     button.ariaLabel = label;
   }
 
-  /** Make room for a fight. */
-  refreshCombat() {
+  /** Make room for a fight, and hide while the GM is alone if they want that. */
+  refreshVisibility() {
     if ( !this.rendered ) return;
     const mode = game.combat?.started ? getSetting(SETTINGS.combatMode) : "keep";
     this.element.classList.toggle("ncal-small", mode === "small");
-    this.element.classList.toggle("ncal-hidden", mode === "hide");
+    const isAlone = getSetting(SETTINGS.hideWithoutPlayers) && !game.users.some(user => user.active && !user.isGM);
+    this.element.classList.toggle("ncal-hidden", (mode === "hide") || isAlone);
   }
 
   /* -------------------------------------------- */

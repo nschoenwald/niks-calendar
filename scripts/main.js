@@ -74,8 +74,11 @@ function onReady() {
   });
   // Foundry draws the navigation again when another user changes to a different scene.
   Hooks.on("renderSceneNavigation", updateScenes);
-  // Another GM may have been the active one so far.
-  Hooks.on("userConnected", updateScenes);
+  Hooks.on("userConnected", () => {
+    CalendarHUD.instance?.refreshVisibility();
+    // Another GM may have been the active one so far.
+    updateScenes();
+  });
 
   if ( game.user.isActiveGM && !getSetting(SETTINGS.weatherSeed) ) {
     setSetting(SETTINGS.weatherSeed, foundry.utils.randomID(8));
@@ -141,7 +144,7 @@ function onJournalChange() {
 }
 
 function onCombatChange() {
-  CalendarHUD.instance?.refreshCombat();
+  CalendarHUD.instance?.refreshVisibility();
   CalendarHUD.instance?.refreshClock();
 }
 

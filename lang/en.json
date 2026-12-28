@@ -367,6 +367,10 @@
       "BarVisible": {
         "Name": "Show calendar bar"
       },
+      "HideWithoutPlayers": {
+        "Name": "Hide the bar while no players are connected",
+        "Hint": "Other GMs don't count as players. The calendar window still opens from the scene controls (Journal Notes)."
+      },
       "ShowMoons": {
         "Name": "Show moons on the bar",
         "Hint": "The calendar window always shows them."
@@ -381,7 +385,7 @@
       },
       "ClickMode": {
         "Name": "Click on a time button",
-        "Hint": "Shift and click does the other one."
+        "Hint": "An underlined button goes to the next full unit. Shift and click does the other one."
       },
       "CombatMode": {
         "Name": "Bar during combat"

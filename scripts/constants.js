@@ -22,6 +22,7 @@ export const SETTINGS = {
   setupDone: "setupDone",
   // User
   barVisible: "barVisible",
+  hideWithoutPlayers: "hideWithoutPlayers",
   showMoons: "showMoons",
   showClock: "showClock",
   opacity: "opacity",

@@ -16,7 +16,7 @@ A calendar and clock for your world, with moons, seasons, weather, events and ni
 - **Top or bottom**: Drag the bar to the top or bottom of the screen. Every user has their own position.
 - **Time buttons**: Your own steps, such as 10 minutes, 1 hour, 8 hours and 1 day, forward and back.
   - **Click** advances by that amount: 10:31 becomes 10:41.
-  - **Shift and click** advances **to the next full** one: 10:31 becomes 10:40. The setting **Click on a time button** swaps the two.
+  - **Shift and click** advances **to the next full** one: 10:31 becomes 10:40. The setting **Click on a time button** swaps the two. Buttons that go to the next full one are underlined, and the tooltip shows the resulting time.
   - The gear in the time menu changes the buttons, up to six. Every GM has their own.
 - **Time menu** (clock button):
   - Every step in both ways, each button showing where it leads.
@@ -25,6 +25,7 @@ A calendar and clock for your world, with moons, seasons, weather, events and ni
   - **Set date and time**, where you choose whether time passes or the date was only wrong.
   - **Undo** for the last changes.
 - **In combat**: The bar hides until combat is over. Every user can choose a smaller bar or no change instead.
+- **Without players** (off by default): The bar can hide while no players are connected. Every GM decides that for themselves.
 - **Running clock**: Start it with the play button. It stops while the game is paused and during combat. The speed is a setting. GMs who don't use the clock can hide the button in the settings.
 - **Calendar window**: Months with full and new moons, weather and events. Select a day to see its sunrise and sunset, season, moons, weather and events. Double-click a day to add an event.
 - **Events**: Once, or every few days, weeks, months or years, or at every full moon. With length, color, icon and description, for everyone or only for the GM. When an event begins, a reminder can appear in chat. Events are journal pages in a journal named **Calendar**.

@@ -367,6 +367,10 @@
       "BarVisible": {
         "Name": "Kalenderleiste anzeigen"
       },
+      "HideWithoutPlayers": {
+        "Name": "Leiste ausblenden, solange keine Spieler verbunden sind",
+        "Hint": "Andere SL zählen nicht als Spieler. Das Kalenderfenster lässt sich weiter über die Szenen-Werkzeuge (Notizen) öffnen."
+      },
       "ShowMoons": {
         "Name": "Monde auf der Leiste anzeigen",
         "Hint": "Das Kalenderfenster zeigt sie immer."
@@ -381,7 +385,7 @@
       },
       "ClickMode": {
         "Name": "Klick auf einen Zeitknopf",
-        "Hint": "Umschalt und Klick macht das jeweils andere."
+        "Hint": "Ein unterstrichener Knopf geht zur nächsten vollen Einheit. Umschalt und Klick macht das jeweils andere."
       },
       "CombatMode": {
         "Name": "Leiste im Kampf"

@@ -52,6 +52,7 @@ export function registerSettings(on) {
 
   // For each user
   register("barVisible", "user", { type: Boolean, default: true, onChange: on.bar });
+  register("hideWithoutPlayers", "user", { type: Boolean, default: false, onChange: on.bar });
   register("showMoons", "user", { type: Boolean, default: true, onChange: on.bar });
   register("showClock", "user", { type: Boolean, default: true, onChange: on.bar });
   register("opacity", "user", {

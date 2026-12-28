@@ -2,6 +2,14 @@
 
 All notable changes to Nik's Calendar are documented in this file.
 
+## [14.1.0] - 2026-12-28
+
+### Added
+- **Hide the bar while no players are connected**: A new setting for every user, off by default.
+
+### Changed
+- **Time buttons** always show their step, such as +10m, also when they go to the next full one. The tooltip shows the resulting time.
+
 ## [14.0.0] - 2026-12-28
 
 First release.
