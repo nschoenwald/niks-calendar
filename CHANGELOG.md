@@ -2,6 +2,15 @@
 
 All notable changes to Nik's Calendar are documented in this file.
 
+## [14.2.0] - 2026-12-28
+
+### Added
+- **More calendars**: Exandria, Warhammer Fantasy (the Empire), Traveller (Third Imperium), Forbidden Lands, Drakkenheim, Renescara, the Intergalactic Astramark, Krynn with elven names, and the Islamic Hijri calendar.
+- **Forgotten Realms and Eberron in every game system**: Harptos and Khorvaire no longer need D&D 5e.
+
+### Changed
+- **Calendar window**: Opens at the selected day, also when a month is longer than the window.
+
 ## [14.1.1] - 2026-12-28
 
 ### Changed

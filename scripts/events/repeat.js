@@ -1,13 +1,15 @@
 /** When a repeating event happens. Pure functions that work with day numbers. */
-import { dateToDay, dayStart, findFestival, isFestivalMonth, isOutsideWeek, monthLength, timeToDate } from "../calendar/dates.js";
+import { countWeekdays, dateToDay, dayStart, findFestival, isFestivalMonth, isOutsideWeek, monthLength, timeToDate } from "../calendar/dates.js";
 import { fullMoons } from "../calendar/moons.js";
 import { mod } from "../utils.js";
 
 const components = (calendar, day) => calendar.timeToComponents(dayStart(calendar, day));
 
-/** Counts weeks in calendars whose week starts again every month. */
-function weekIndex(calendar, { year, month, dayOfMonth }) {
+/** Counts weeks in calendars whose week doesn't simply run on. */
+function weekIndex(calendar, date) {
   const length = calendar.days.values.length;
+  if ( calendar.week === "skip" ) return Math.floor((calendar.years.firstWeekday + countWeekdays(calendar, date)) / length);
+  const { year, month, dayOfMonth } = date;
   const weeks = m => {
     if ( isFestivalMonth(calendar, m) ) return 0;
     const festivals = (calendar.festivals ?? []).filter(f => f.month === (m + 1)).length;
@@ -57,7 +59,7 @@ export function getOccurrences(calendar, event, from, to) {
     case "day": return everyDays(every);
 
     case "week": {
-      if ( calendar.week !== "month" ) return everyDays(every * calendar.days.values.length);
+      if ( calendar.week === "continuous" ) return everyDays(every * calendar.days.values.length);
       const origin = components(calendar, first);
       // A festival has no weekday to repeat on.
       if ( isOutsideWeek(calendar, origin) ) return inRange(first) ? [first] : [];

@@ -41,7 +41,14 @@ export function stepBy(calendar, time, { value, unit }, direction = 1) {
 /** The first day of the week a day is in. */
 function weekStart(calendar, day) {
   const components = calendar.timeToComponents(dayStart(calendar, day));
-  if ( calendar.week !== "month" ) return day - components.dayOfWeek;
+  if ( calendar.week === "continuous" ) return day - components.dayOfWeek;
+  if ( calendar.week === "skip" ) {
+    // Festivals in between belong to the week they interrupt.
+    for ( let c = components; c.dayOfWeek || isOutsideWeek(calendar, c); ) {
+      c = calendar.timeToComponents(dayStart(calendar, --day));
+    }
+    return day;
+  }
   return isOutsideWeek(calendar, components) ? day : day - (components.dayOfMonth % calendar.days.values.length);
 }
 
@@ -52,8 +59,8 @@ function boundary(calendar, time, unit, direction) {
     // Back: the week of the moment just before
     const start = weekStart(calendar, direction < 0 ? dayNumber(calendar, time - 1) : day);
     if ( direction < 0 ) return dayStart(calendar, start);
-    if ( calendar.week !== "month" ) return dayStart(calendar, start + calendar.days.values.length);
-    // The next week starts early after a short one at the end of a month, or after a festival.
+    if ( calendar.week === "continuous" ) return dayStart(calendar, start + calendar.days.values.length);
+    // The next week starts early after a short one at the end of a month, or later because of a festival.
     let next = day + 1;
     while ( weekStart(calendar, next) === start ) next++;
     return dayStart(calendar, next);

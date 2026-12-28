@@ -32,10 +32,23 @@ export function findFestival(calendar, { month, dayOfMonth }) {
   return calendar.festivals?.find(f => (f.month === (month + 1)) && (f.day === (dayOfMonth + 1))) ?? null;
 }
 
-/** Whether a day has no weekday. Only happens in calendars whose week starts again every month. */
+/** Whether a day has no weekday. Doesn't happen in calendars whose week simply runs on. */
 export function isOutsideWeek(calendar, components) {
-  return (calendar.week === "month")
+  return (calendar.week !== "continuous")
     && (isFestivalMonth(calendar, components.month) || !!findFestival(calendar, components));
+}
+
+/** How many days with a weekday there are before a day, counted from the start of year zero. Negative before it. */
+export function countWeekdays(calendar, { year, month, dayOfMonth, leapYear }) {
+  const inMonth = (m, isLeap, end = monthLength(calendar, m, isLeap)) => isFestivalMonth(calendar, m) ? 0
+    : end - (calendar.festivals ?? []).filter(f => (f.month === (m + 1)) && (f.day <= end)).length;
+  let [normal, leap, count] = [0, 0, inMonth(month, leapYear, dayOfMonth)];
+  for ( let m = 0; m < calendar.months.values.length; m++ ) {
+    normal += inMonth(m, false);
+    leap += inMonth(m, true);
+    if ( m < month ) count += inMonth(m, leapYear);
+  }
+  return count + (year * normal) + ((leap === normal) ? 0 : calendar.countLeapYears(year) * (leap - normal));
 }
 
 /** Part of the year since the winter solstice, 0 to 1. */

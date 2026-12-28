@@ -77,6 +77,12 @@ test("weeks, months and years", () => {
   const week = { value: 1, unit: "week" };
   assert.equal(stepToNext(harptos, day(1, 25), week), day(1, 31), "Midwinter is a stop of its own");
   assert.equal(stepToNext(harptos, day(1, 31), week), day(2, 1));
+  // Warhammer: the week that Mitterfruhl interrupts starts on 33 Jahrdrung and goes on until 7 Pflugzeit.
+  const warhammer = useCalendar("warhammer");
+  const date = (month, d) => dateToTime(warhammer, { year: 2522, month, day: d });
+  assert.equal(stepToNext(warhammer, date(3, 33), week), date(5, 8));
+  assert.equal(stepToNext(warhammer, date(4, 1), week), date(5, 8));
+  assert.equal(stepToNext(warhammer, date(5, 8), week, -1), date(3, 33));
 });
 
 test("dawn, noon, dusk and midnight", () => {

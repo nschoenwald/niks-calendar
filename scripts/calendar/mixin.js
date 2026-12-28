@@ -1,5 +1,5 @@
 import { clamp, mod } from "../utils.js";
-import { isOutsideWeek, solarDay } from "./dates.js";
+import { countWeekdays, isOutsideWeek, solarDay } from "./dates.js";
 
 /**
  * Adds to a calendar class what Foundry and dnd5e don't have: moons, sunrise and sunset by season, festival months,
@@ -43,12 +43,13 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
         month: position(),
         day: position()
       })),
-      /** Whether the week runs on, or starts again with every month. */
-      week: new fields.StringField({ required: true, choices: ["continuous", "month"], initial: "continuous" }),
+      /** continuous: the week runs on. month: it starts again with every month. skip: it pauses during festivals. */
+      week: new fields.StringField({ required: true, choices: ["continuous", "month", "skip"], initial: "continuous" }),
       /** Weekdays are only counted ("Day 1") and add nothing to a date. */
       numberedWeekdays: new fields.BooleanField(),
-      /** core: Foundry's rule. always: the interval also applies before year zero. gregorian: with the 100/400 rule. */
-      leapRule: new fields.StringField({ required: true, choices: ["core", "always", "gregorian"], initial: "core" })
+      /** core: Foundry's rule. always: the interval also applies before year zero. gregorian: with the 100/400 rule.
+       * islamic: 11 in 30 years. */
+      leapRule: new fields.StringField({ required: true, choices: ["core", "always", "gregorian", "islamic"], initial: "core" })
     };
   }
 
@@ -68,6 +69,7 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
       year += this.years.yearZero;
       return !(year % 4) && (!!(year % 100) || !(year % 400));
     }
+    if ( this.leapRule === "islamic" ) return mod((11 * (year + this.years.yearZero)) + 14, 30) < 11;
     const { leapStart, leapInterval } = this.years.leapYear;
     return mod(year - leapStart, leapInterval) === 0;
   }
@@ -78,6 +80,10 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
     if ( this.leapRule === "gregorian" ) {
       const { yearZero } = this.years;
       return NiksCalendar.#countGregorian(year + yearZero) - NiksCalendar.#countGregorian(yearZero);
+    }
+    if ( this.leapRule === "islamic" ) {
+      const count = y => Math.floor(((11 * y) + 3) / 30);
+      return count(year + this.years.yearZero) - count(this.years.yearZero);
     }
     const { leapStart, leapInterval } = this.years.leapYear;
     return Math.ceil((year - leapStart) / leapInterval) - Math.ceil(-leapStart / leapInterval);
@@ -106,6 +112,10 @@ export const NiksCalendarMixin = Base => class NiksCalendar extends Base {
     components.dayOfWeek = mod(components.dayOfWeek, length);
     if ( this.week === "month" ) {
       components.dayOfWeek = isOutsideWeek(this, components) ? 0 : components.dayOfMonth % length;
+    }
+    else if ( this.week === "skip" ) {
+      components.dayOfWeek = isOutsideWeek(this, components) ? 0
+        : mod(this.years.firstWeekday + countWeekdays(this, components), length);
     }
     components.season = this.#findSeason(components);
     return components;

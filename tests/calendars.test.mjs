@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getDnd5eCalendars, resetSettings, settings, useCalendar } from "./setup.mjs";
-import { SHIPPED, createCalendar, exportCalendar, importCalendar, listCalendars } from "../scripts/calendar/registry.js";
+import { SHIPPED, SUBSTITUTES, createCalendar, exportCalendar, importCalendar, listCalendars } from "../scripts/calendar/registry.js";
 import {
   addMonths, dateToDay, dateToTime, dayStart, describeDate, formatDate, formatHours, partOfDay, timeToDate
 } from "../scripts/calendar/dates.js";
@@ -16,13 +16,14 @@ for ( const id of ALL ) {
     const calendar = useCalendar(id);
     const span = calendar.days.daysPerYear * 9;
     let previous = null;
+    let lastWeekday = null;
     for ( let day = -span; day < span; day++ ) {
       const time = day * DAY;
       const c = calendar.timeToComponents(time + 3661);
       const date = timeToDate(calendar, time);
       assert.equal(dateToTime(calendar, date), time, `day ${day}`);
       assert.ok(calendar.months.values[c.month], `day ${day}: month`);
-      assert.ok(calendar.seasons.values[c.season], `day ${day}: season`);
+      if ( calendar.seasons.values.length ) assert.ok(calendar.seasons.values[c.season], `day ${day}: season`);
       assert.ok(calendar.days.values[c.dayOfWeek], `day ${day}: weekday`);
       assert.deepEqual([c.hour, c.minute, c.second], [1, 1, 1]);
       if ( previous ) {
@@ -31,6 +32,10 @@ for ( const id of ALL ) {
         assert.ok(next, `day ${day}: ${JSON.stringify(previous)} to ${JSON.stringify(date)}`);
         if ( calendar.week === "continuous" ) {
           assert.equal(c.dayOfWeek, (previous.weekday + 1) % calendar.days.values.length);
+        }
+        if ( (calendar.week === "skip") && describeDate(calendar, c).weekday ) {
+          if ( lastWeekday !== null ) assert.equal(c.dayOfWeek, (lastWeekday + 1) % calendar.days.values.length, `day ${day}`);
+          lastWeekday = c.dayOfWeek;
         }
       }
       previous = { ...date, weekday: c.dayOfWeek };
@@ -76,7 +81,9 @@ test("year lengths", () => {
   const lengths = Object.fromEntries(Object.entries(SHIPPED).map(([id, c]) => [id, c.days.daysPerYear]));
   assert.deepEqual(lengths, {
     gregorian: 365, simple: 360, golarion: 365, "golarion-imperial": 365, "pact-standard": 365, "greyhawk-classic": 364,
-    barovia: 365, krynn: 336, athas: 375, mystara: 336, cerilia: 388
+    barovia: 365, krynn: 336, athas: 375, mystara: 336, cerilia: 388,
+    hijri: 354, "krynn-elven": 336, exandria: 328, warhammer: 400, drakkenheim: 365, "forbidden-lands": 365,
+    traveller: 365, astramark: 360, renescara: 365
   });
 });
 
@@ -96,6 +103,58 @@ test("Birthright and Dark Sun: festivals are outside the week", () => {
   assert.equal(formatDate(cerilia, DAY), "Firlen, 1 Sarimiere 551 MR");
   const athas = useCalendar("athas");
   assert.equal(formatDate(athas, 121 * DAY), "2 Dessalia 1 FY");
+});
+
+test("Hijri: same dates and weekdays as the tabular calendar of the browser", () => {
+  const calendar = useCalendar("hijri");
+  const format = new Intl.DateTimeFormat("en-u-ca-islamic-civil", { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" });
+  // 1 Muharram 1447
+  const start = Date.UTC(2025, 5, 27);
+  for ( let day = -200000; day <= 50000; day += 97 ) {
+    const real = new Date(start + (day * DAY * 1000));
+    const parts = Object.fromEntries(format.formatToParts(real).map(p => [p.type, Number.parseInt(p.value)]));
+    const { year, month, day: d } = timeToDate(calendar, day * DAY);
+    assert.deepEqual([year, month, d], [parts.year, parts.month, parts.day], real.toISOString());
+    assert.equal(calendar.timeToComponents(day * DAY).dayOfWeek, real.getUTCDay());
+  }
+  assert.equal(calendar.moons.length, 1);
+});
+
+test("Warhammer and Traveller: the week pauses during festivals", () => {
+  const warhammer = useCalendar("warhammer");
+  const at = (month, day, year = 2522) => describeDate(warhammer, dateToTime(warhammer, { year, month, day }));
+  assert.equal(at(1, 1).weekday, "");
+  assert.equal(at(1, 1).festival, "Hexenstag");
+  assert.equal(at(2, 1).weekday, "Wellentag");
+  // 65 days in two months: the last one is Wellentag, Mitterfruhl has none, then comes Aubentag.
+  assert.equal(at(3, 33).weekday, "Wellentag");
+  assert.equal(at(4, 1).weekday, "");
+  assert.equal(at(5, 1).weekday, "Aubentag");
+  // 394 days with a weekday in a year, two more than 49 weeks
+  assert.equal(at(2, 1, 2523).weekday, "Marktag");
+  const traveller = useCalendar("traveller");
+  const text = day => formatDate(traveller, dateToTime(traveller, { year: 1105, month: 1, day }));
+  assert.deepEqual([1, 2, 8, 365].map(text),
+    ["Holiday 1105", "Wonday, 2 Imperial 1105", "Senday, 8 Imperial 1105", "Senday, 365 Imperial 1105"]);
+});
+
+test("Harptos and Khorvaire without D&D 5e: same days as with it", () => {
+  const list = CONFIG.DND5E;
+  for ( const id of Object.keys(SUBSTITUTES) ) {
+    const system = useCalendar(id);
+    delete CONFIG.DND5E;
+    const own = useCalendar(id);
+    assert.ok(listCalendars().some(c => c.id === id));
+    CONFIG.DND5E = list;
+    assert.equal(listCalendars().filter(c => c.id === id).length, 1);
+    for ( let day = -3000; day < 3000; day++ ) {
+      const [a, b] = [system, own].map(c => c.timeToComponents(day * DAY));
+      assert.deepEqual([a.year, a.month, a.dayOfMonth, a.dayOfWeek], [b.year, b.month, b.dayOfMonth, b.dayOfWeek]);
+      const [x, y] = [system, own].map(c => c.seasons.values[c.timeToComponents(day * DAY).season].name.split(".").at(-1));
+      assert.equal(x.replace("Fall", "Autumn"), y);
+    }
+    for ( const { name } of own.months.values ) assert.ok(name && !name.includes("."), name);
+  }
 });
 
 test("leap years at the edges", () => {

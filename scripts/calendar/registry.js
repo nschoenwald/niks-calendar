@@ -1,21 +1,33 @@
 import { MODULE_ID, SETTINGS, SYSTEM_CALENDAR, getSetting, setSetting } from "../constants.js";
 import { NiksCalendarMixin } from "./mixin.js";
 import extras from "./data/extras.js";
+import astramark from "./data/astramark.js";
 import athas from "./data/athas.js";
 import barovia from "./data/barovia.js";
 import cerilia from "./data/cerilia.js";
-import golarion from "./data/golarion.js";
+import drakkenheim from "./data/drakkenheim.js";
+import exandria from "./data/exandria.js";
+import forbiddenLands from "./data/forbidden-lands.js";
 import golarionImperial from "./data/golarion-imperial.js";
+import golarion from "./data/golarion.js";
 import gregorian from "./data/gregorian.js";
 import greyhawkClassic from "./data/greyhawk-classic.js";
+import harptos from "./data/harptos.js";
+import hijri from "./data/hijri.js";
+import khorvaire from "./data/khorvaire.js";
+import krynnElven from "./data/krynn-elven.js";
 import krynn from "./data/krynn.js";
 import mystara from "./data/mystara.js";
 import pactStandard from "./data/pact-standard.js";
+import renescara from "./data/renescara.js";
 import simple from "./data/simple.js";
+import traveller from "./data/traveller.js";
+import warhammer from "./data/warhammer.js";
 
 /** Calendars that ship with the module, by id. */
 export const SHIPPED = {
   gregorian,
+  hijri,
   simple,
   golarion,
   "golarion-imperial": golarionImperial,
@@ -23,10 +35,21 @@ export const SHIPPED = {
   "greyhawk-classic": greyhawkClassic,
   barovia,
   krynn,
+  "krynn-elven": krynnElven,
   athas,
   mystara,
-  cerilia
+  cerilia,
+  exandria,
+  warhammer,
+  drakkenheim,
+  "forbidden-lands": forbiddenLands,
+  traveller,
+  astramark,
+  renescara
 };
+
+/** Only for systems that don't bring these calendars themselves, like dnd5e does. */
+export const SUBSTITUTES = { harptos, khorvaire };
 
 const FILE_TYPE = "niks-calendar";
 
@@ -108,7 +131,8 @@ function findCalendar(id) {
   if ( registered.has(id) ) return { config: registered.get(id), Base };
   if ( id in SHIPPED ) return { config: SHIPPED[id], Base };
   const system = getSystemCalendars().find(c => c.value === id);
-  return system ? { config: { ...extras[id], ...system.config }, Base: system.class ?? Base } : null;
+  if ( system ) return { config: { ...extras[id], ...system.config }, Base: system.class ?? Base };
+  return id in SUBSTITUTES ? { config: SUBSTITUTES[id], Base } : null;
 }
 
 /**
@@ -164,10 +188,14 @@ export function listCalendars() {
   const byLabel = (a, b) => a.label.localeCompare(b.label, game.i18n.lang);
   const [general, settings] = [[], []];
   for ( const [id, { name }] of Object.entries(SHIPPED) ) {
-    if ( ["gregorian", "simple"].includes(id) ) general.push(entry(id, name, "NCAL.Setup.GroupGeneral"));
+    if ( ["gregorian", "hijri", "simple"].includes(id) ) general.push(entry(id, name, "NCAL.Setup.GroupGeneral"));
     else settings.push(entry(id, name, "NCAL.Setup.GroupSettings"));
   }
-  for ( const { value, label } of getSystemCalendars() ) settings.push(entry(value, label, "NCAL.Setup.GroupSettings"));
+  const system = getSystemCalendars();
+  for ( const { value, label } of system ) settings.push(entry(value, label, "NCAL.Setup.GroupSettings"));
+  for ( const [id, { name }] of Object.entries(SUBSTITUTES) ) {
+    if ( !system.some(c => c.value === id) ) settings.push(entry(id, name, "NCAL.Setup.GroupSettings"));
+  }
   return [
     entry(SYSTEM_CALENDAR, "NCAL.Setup.FromSystem", "NCAL.Setup.GroupGeneral"),
     ...general,

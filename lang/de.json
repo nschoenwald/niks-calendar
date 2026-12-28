@@ -52,7 +52,18 @@
       "krynn": "Krynn (Dragonlance)",
       "athas": "Athas (Dark Sun)",
       "mystara": "Mystara",
-      "cerilia": "Cerilia (Birthright)"
+      "cerilia": "Cerilia (Birthright)",
+      "hijri": "Hidschri (islamischer Kalender)",
+      "krynn-elven": "Krynn, elfische Namen (Dragonlance)",
+      "exandria": "Exandria (Critical Role)",
+      "warhammer": "Das Imperium (Warhammer Fantasy)",
+      "traveller": "Drittes Imperium (Traveller)",
+      "harptos": "Harptos (Vergessene Reiche)",
+      "drakkenheim": "Drakkenheim",
+      "forbidden-lands": "Forbidden Lands",
+      "astramark": "Intergalactic Astramark (Trisurus)",
+      "renescara": "Renescara",
+      "khorvaire": "Khorvaire (Eberron)"
     },
     "Simple": {
       "Month1": "Erster Monat",

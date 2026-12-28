@@ -41,16 +41,25 @@ A calendar and clock for your world, with moons, seasons, weather, events and ni
 | Calendar | Setting |
 |---|---|
 | Gregorian | Earth |
+| Hijri | Earth, the Islamic calendar with fixed rules. Can be a day or two off from calendars that wait for the new moon to be seen |
 | Simple Fantasy Calendar | Any world. 12 months of 30 days, a good start for your own calendar |
 | Golarion: Absalom Reckoning, Imperial Calendar | Pathfinder |
 | Pact Standard | Starfinder |
 | Greyhawk, classic | Greyhawk with 364 days |
 | Barovia | Ravenloft |
-| Krynn | Dragonlance |
+| Krynn | Dragonlance, with Solamnic or elven names |
 | Athas | Dark Sun |
 | Mystara | Mystara |
 | Cerilia | Birthright |
-| Harptos, Greyhawk, Khorvaire | Forgotten Realms, Greyhawk and Eberron. Only with the D&D 5e system, which brings these calendars along. This module adds moons and daylight |
+| Exandria | Critical Role |
+| The Empire | Warhammer Fantasy |
+| Third Imperium | Traveller. Days are counted through the year |
+| Forbidden Lands | Forbidden Lands |
+| Drakkenheim | Drakkenheim |
+| Intergalactic Astramark | Trisurus |
+| Renescara | Renescara |
+| Harptos, Khorvaire | Forgotten Realms and Eberron. With the D&D 5e system, its own versions are used, and this module adds moons and daylight |
+| Greyhawk | Greyhawk with 360 days, from the D&D 5e system |
 | From the system | The calendar your game system uses |
 
 Not everything about these calendars is defined in the official books. Where moons, seasons or names aren't, this module uses values that fans use, or its own.
@@ -108,6 +117,8 @@ Not everything about these calendars is defined in the official books. Where moo
 - Names and dates of several calendars are based on [Calendaria](https://github.com/Sayshal/Calendaria) by 3 Death Saves (MIT license, see `LICENSE`).
 - Nik's Calendar is unofficial Fan Content permitted under the [Fan Content Policy](https://company.wizards.com/en/legal/fancontentpolicy). Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
 - Nik's Calendar uses trademarks and/or copyrights owned by Paizo Inc., used under Paizo's Fan Content Policy ([paizo.com/licenses/fancontent](https://paizo.com/licenses/fancontent)). Nik's Calendar is not published, endorsed, or specifically approved by Paizo. For more information about Paizo Inc. and Paizo products, visit [paizo.com](https://paizo.com/).
+- The calendars of Exandria (Critical Role Productions), Warhammer Fantasy (Games Workshop), Traveller (Mongoose Publishing, Far Future Enterprises), Forbidden Lands (Free League Publishing) and Drakkenheim (Dungeon Dudes, Ghostfire Gaming) are unofficial fan content. Their names are the property of their owners, who have not published, endorsed or approved this module.
+- Renescara is a setting by Tyler (Sayshal), free to use.
 
 ---
 

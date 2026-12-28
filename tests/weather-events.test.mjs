@@ -138,6 +138,10 @@ test("events: the result doesn't depend on the range asked for", () => {
 
 test("events: tendays and festivals", () => {
   const harptos = useCalendar("harptos");
+  const warhammer = useCalendar("warhammer");
+  const market = event({ year: 2522, month: 3, day: 33 }, { unit: "week" });
+  assert.deepEqual(dates(warhammer, getOccurrences(warhammer, market, 0, 85)), ["2522-3-33", "2522-5-8", "2522-5-16"]);
+  useCalendar("harptos");
   const weekly = event({ year: 1501, month: 1, day: 3 }, { unit: "week" });
   assert.deepEqual(dates(harptos, getOccurrences(harptos, weekly, 0, 60)),
     ["1501-1-3", "1501-1-13", "1501-1-23", "1501-2-3", "1501-2-13", "1501-2-23"]);

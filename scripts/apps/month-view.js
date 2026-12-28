@@ -180,6 +180,12 @@ export default class MonthView extends HandlebarsApplicationMixin(ApplicationV2)
     };
   }
 
+  /** A year of a single month is longer than the window, so the selected day may be far down. */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    this.element.querySelector(".ncal-day.selected")?.scrollIntoView({ block: "nearest" });
+  }
+
   #describeWeather({ type, temperature, wind }) {
     return [_loc(`NCAL.Weather.${type}`), formatTemperature(temperature), _loc(`NCAL.Weather.Wind.${wind}`)].join(", ");
   }
